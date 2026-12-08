@@ -1,17 +1,24 @@
-# HM e-Portfolio
+# HM e-Portfolio (GitHub Pages)
 
-## GitHub Pages 배포
-1. 저장소에 `index.html`과 `images/hm-hero.png`를 업로드합니다.
-2. GitHub 저장소의 **Settings → Pages**로 이동합니다.
-3. Build and deployment에서 **Deploy from a branch**를 선택합니다.
-4. Branch를 `gh-pages`, 폴더를 `/ (root)`로 지정하고 Save를 누릅니다.
-5. `gh-pages` 브랜치 루트에 `index.html`이 있어야 합니다.
+## Files
+- `index.html`: HTML, CSS, JavaScript, charts, menus and editable data in one file.
+- `images/hm-hero.png`: supplied HM illustration converted to PNG.
 
-## 수정 방법
-- 기본 소개/메뉴/섹션: `index.html`의 HTML 영역을 수정합니다.
-- 색상/레이아웃: 상단 `<style>`의 `:root` 변수 및 CSS를 수정합니다.
-- 수영 기록: 하단 JavaScript의 `swimmingRecords` 배열에 항목을 추가/수정합니다.
-- 이미지: `images/hm-hero.png`를 교체하거나 HTML의 이미지 경로를 변경합니다.
+## Publish on gh-pages
+1. Upload `index.html` and the `images/` folder to the repository's `gh-pages` branch root.
+2. Open **Settings → Pages**.
+3. Select **Deploy from a branch**.
+4. Choose branch `gh-pages` and folder `/ (root)`, then Save.
 
-## 참고
-Word 문서의 표에서 종목·등위·기록의 연결이 불명확한 일부 행은 임의로 해석하지 않았습니다.
+## Updating content
+- Swim meet cards and individual swim times: edit `swimData` in the JavaScript near the bottom of `index.html`.
+- Graphs: edit `chartGroups` to add/remove stroke-distance charts. The graphs use only same-stroke, same-distance individual event times. Relay and medley-relay results are deliberately excluded.
+- Articles: edit the article cards in the `JOURNALISM` section. Current links are the two URLs listed in the supplied Word document.
+- Profile, leadership, piano and other activities: edit the corresponding HTML sections.
+- Hero image: replace `images/hm-hero.png` with another PNG using the same filename, or change the `src` path.
+
+## Data handling notes
+- Times in the swim data are numeric seconds for plotting, while the original time string is retained for the meet record cards.
+- Relay results are included in the meet history but not in individual progress charts.
+- Rankings absent from the Word table are labeled `등위 미기재`.
+- The Word file lists the English article titles and URLs, but not full article text. The site therefore links to the original publisher rather than reproducing article text.
