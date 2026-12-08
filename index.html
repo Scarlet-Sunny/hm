@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b91">
+<meta name="description" content="HM의 성장과 도전, 활동을 기록한 e-포트폴리오">
+<title>HM | My Journey, My Story</title>
+<style>
+:root{
+  --navy:#102d68; --royal:#1749a8; --blue:#2867d8; --sky:#eaf2ff;
+  --ice:#f5f8ff; --white:#fff; --ink:#17243b; --muted:#65738b;
+  --gold:#ffc94a; --line:#dce6f5; --shadow:0 18px 55px rgba(16,45,104,.12);
+  --radius:24px; --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--ice);color:var(--ink);font-family:Inter,"Pretendard","Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,230,245,.8)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:900;letter-spacing:.08em;color:var(--royal);font-size:1.25rem}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{font-size:.9rem;font-weight:700;color:#52627e;transition:.2s}
+nav a:hover,nav a.active{color:var(--royal)}
+.menu-btn{display:none;border:0;background:var(--sky);color:var(--royal);padding:9px 13px;border-radius:12px;font-weight:800}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#0d2c70 0%,#1749a8 55%,#347ee8 100%);color:white;padding:66px 0 72px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.hero:before{width:430px;height:430px;right:-110px;top:-210px}
+.hero:after{width:260px;height:260px;left:-100px;bottom:-180px}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr .88fr;gap:54px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#dce9ff;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}
+h1{font-size:clamp(3.2rem,8vw,6.6rem);line-height:.98;letter-spacing:-.065em;margin:22px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-lead{font-size:clamp(1.05rem,2vw,1.28rem);color:#e4edff;max-width:510px;margin:0 0 28px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px}
+.pill{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);padding:8px 13px;border-radius:99px;font-size:.82rem;font-weight:700}
+.hero-image{position:relative}
+.hero-image img{display:block;width:100%;max-height:610px;object-fit:cover;object-position:center 35%;border:7px solid rgba(255,255,255,.92);border-radius:28px;box-shadow:0 25px 70px rgba(0,0,0,.28);transform:rotate(1.2deg)}
+.image-note{position:absolute;bottom:-17px;left:-24px;background:var(--gold);color:var(--navy);padding:13px 18px;border-radius:15px;font-weight:900;box-shadow:var(--shadow);transform:rotate(-3deg)}
+section{padding:88px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.kicker{color:var(--blue);font-weight:900;letter-spacing:.15em;font-size:.75rem;text-transform:uppercase}
+h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.1;letter-spacing:-.045em;margin:8px 0 0;color:var(--navy)}
+.section-desc{max-width:480px;color:var(--muted);margin:0}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.statement{font-size:1.35rem;font-weight:850;line-height:1.5;color:var(--navy);margin:0}
+.statement strong{color:var(--blue)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.fact{background:var(--ice);padding:16px;border-radius:16px}
+.fact small{display:block;color:var(--muted);font-weight:700;margin-bottom:5px}
+.fact b{color:var(--navy)}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;min-height:155px;transition:.25s}
+.skill:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b7cdf4}
+.skill .num{font-size:.75rem;font-weight:900;color:var(--blue);letter-spacing:.12em}
+.skill h3{margin:12px 0 5px;color:var(--navy);font-size:1.1rem}
+.skill p{margin:0;color:var(--muted);font-size:.88rem}
+.swim{background:linear-gradient(180deg,#edf4ff,#f7f9ff)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.stat{background:var(--navy);color:white;border-radius:20px;padding:23px}
+.stat strong{display:block;font-size:2rem;line-height:1.1;color:var(--gold)}
+.stat span{font-size:.85rem;color:#d7e4ff}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+.filter{border:1px solid #cbd9ef;background:white;color:#53647e;padding:9px 15px;border-radius:99px;font-weight:800;cursor:pointer;transition:.2s}
+.filter.active,.filter:hover{background:var(--royal);border-color:var(--royal);color:white}
+.records{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.record{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;transition:.2s}
+.record:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.record-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.record time{font-size:.8rem;color:var(--blue);font-weight:900}
+.grade{font-size:.75rem;background:var(--sky);color:var(--royal);padding:5px 10px;border-radius:99px;font-weight:900;white-space:nowrap}
+.record h3{font-size:1.04rem;margin:10px 0 4px;color:var(--navy)}
+.organizer{font-size:.84rem;color:var(--muted);margin:0 0 13px}
+.event-lines{display:flex;flex-wrap:wrap;gap:7px}
+.event{background:#f3f6fc;border-radius:9px;padding:6px 9px;font-size:.8rem;color:#40516d}
+.medal{color:#9b6900;font-weight:900}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.activity-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.activity-card .big-icon{font-size:2rem}
+.activity-card h3{font-size:1.35rem;color:var(--navy);margin:10px 0 5px}
+.activity-card p{color:var(--muted);margin:0}
+.highlight{margin-top:18px;padding:15px 17px;background:var(--sky);border-radius:14px;color:var(--royal);font-weight:850}
+.timeline{position:relative;margin:10px 0 0 8px;padding-left:27px;border-left:2px solid #c9d9f4}
+.timeline-item{position:relative;padding:0 0 25px}
+.timeline-item:before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:4px solid white;box-shadow:0 0 0 2px #b9cef1}
+.timeline-item b{color:var(--navy)}
+.timeline-item p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.gallery-note{background:var(--navy);color:white;border-radius:var(--radius);padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.gallery-note h3{font-size:1.5rem;margin:0 0 6px}
+.gallery-note p{margin:0;color:#d9e6ff}
+.gallery-note .star{font-size:3.5rem;color:var(--gold)}
+footer{background:#0b204d;color:#d5e2fb;padding:34px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+footer b{font-size:1.2rem;letter-spacing:.1em;color:white}
+footer small{color:#aebfdf}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.note{font-size:.8rem;color:var(--muted);margin-top:18px}
+@media(max-width:850px){
+ .hero-grid,.intro-grid{grid-template-columns:1fr}
+ .hero-grid{gap:35px}.hero-image{max-width:560px;margin:auto}
+ .skill-grid{grid-template-columns:repeat(2,1fr)}
+ nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 22px 22px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}
+ nav.open{display:flex}.menu-btn{display:block}
+}
+@media(max-width:600px){
+ .wrap{width:min(100% - 28px,var(--max))}
+ .nav{height:66px}nav{top:66px}
+ .hero{padding:48px 0 60px}.hero-image img{border-width:5px;border-radius:20px}
+ .image-note{left:5px;bottom:-18px}
+ section{padding:64px 0}
+ .section-head{display:block}.section-desc{margin-top:14px}
+ .skill-grid,.records,.two-col{grid-template-columns:1fr}
+ .stats{gap:8px}.stat{padding:16px 12px}.stat strong{font-size:1.55rem}.stat span{font-size:.75rem}
+ .panel,.activity-card{padding:23px}
+ .gallery-note{padding:25px}.gallery-note .star{font-size:2.4rem}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">HM<span>.</span></a>
+    <nav id="mainNav" aria-label="주요 메뉴">
+      <a href="#about">ABOUT</a><a href="#strengths">STRENGTHS</a><a href="#swimming">SWIMMING</a>
+      <a href="#activities">ACTIVITIES</a><a href="#journey">JOURNEY</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">MENU</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">MY E-PORTFOLIO · 2026</div>
+      <h1>HELLO,<br>I’M <em>HM.</em></h1>
+      <p class="hero-lead">도전하고, 배우고, 성장하는 나의 이야기.<br>작은 도전이 모여 나만의 가능성이 됩니다.</p>
+      <div class="hero-tags"><span class="pill">SWIMMING</span><span class="pill">JUMP ROPE</span><span class="pill">PIANO</span><span class="pill">LEARNING</span></div>
+    </div>
+    <div class="hero-image">
+      <img src="images/hm-hero.png" alt="HM의 수영대회 기념 일러스트">
+      <div class="image-note">KEEP CHALLENGING! ✦</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">01 · ABOUT ME</div><h2>나를 소개합니다</h2></div><p class="section-desc">경험을 통해 배우고, 꾸준한 노력으로 한 걸음씩 성장합니다.</p></div>
+    <div class="intro-grid">
+      <div class="panel reveal">
+        <p class="statement">“어제보다 나은 오늘을 만들기 위해<br><strong>계속 도전하는 사람</strong>, HM입니다.”</p>
+        <div class="facts">
+          <div class="fact"><small>NAME</small><b>HM</b></div>
+          <div class="fact"><small>SCHOOL</small><b>서울 일원초등학교</b></div>
+          <div class="fact"><small>MILESTONE</small><b>2027년 2월 졸업 예정</b></div>
+          <div class="fact"><small>INTEREST</small><b>스포츠 · 음악 · 영어</b></div>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <div class="kicker">MY MINDSET</div>
+        <h3 style="font-size:1.45rem;color:var(--navy);margin:10px 0">꾸준함은 나의 힘</h3>
+        <p style="color:var(--muted);margin:0">수영과 줄넘기 등 다양한 활동에 참여하며 목표를 세우고 도전해 왔습니다. 결과뿐 아니라 준비하고 노력하는 과정에서도 배움을 얻습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="strengths">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">02 · STRENGTHS</div><h2>나의 관심과 역량</h2></div><p class="section-desc">다양한 분야에서 경험을 쌓으며 나만의 가능성을 넓혀갑니다.</p></div>
+    <div class="skill-grid">
+      <article class="skill reveal"><div class="num">01 / SPORT</div><h3>수영</h3><p>여러 대회에 참가하며 종목별 기록과 경험을 쌓았습니다.</p></article>
+      <article class="skill reveal"><div class="num">02 / SPORT</div><h3>줄넘기</h3><p>전국 줄넘기대회 두 종목에서 1위를 기록했습니다.</p></article>
+      <article class="skill reveal"><div class="num">03 / LANGUAGE</div><h3>영어 기사</h3><p>영어 콘텐츠에 관심을 갖고 학습 경험을 이어갑니다.</p></article>
+      <article class="skill reveal"><div class="num">04 / MUSIC</div><h3>피아노</h3><p>음악을 통해 표현력과 집중력을 키워갑니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="swim" id="swimming">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">03 · SWIMMING RECORD</div><h2>수영, 도전의 기록</h2></div><p class="section-desc">2022년부터 2025년까지의 대회 참가 및 입상 기록입니다. 학년과 연도별로 살펴볼 수 있습니다.</p></div>
+    <div class="stats">
+      <div class="stat"><strong>2022–25</strong><span>기록된 활동 기간</span></div>
+      <div class="stat"><strong>4 YEARS</strong><span>대회 경험의 축적</span></div>
+      <div class="stat"><strong>50m+</strong><span>다양한 수영 종목 도전</span></div>
+    </div>
+    <div class="filters" id="filters" aria-label="수영 기록 필터">
+      <button class="filter active" data-filter="all">전체</button>
+      <button class="filter" data-filter="2022">2022</button>
+      <button class="filter" data-filter="2023">2023</button>
+      <button class="filter" data-filter="2024">2024</button>
+      <button class="filter" data-filter="2025">2025</button>
+    </div>
+    <div class="records" id="records"></div>
+    <p class="note">※ 기록은 제공된 Word 문서의 표기를 기준으로 정리했습니다. 원본 표에서 종목·등위·기록의 연결이 불명확한 항목은 임의로 추정하지 않고 제외했습니다.</p>
+  </div>
+</section>
+
+<section id="activities">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">04 · OTHER ACTIVITIES</div><h2>다양한 도전</h2></div><p class="section-desc">스포츠뿐 아니라 음악과 나눔 등 여러 경험을 통해 배움의 폭을 넓힙니다.</p></div>
+    <div class="two-col">
+      <article class="activity-card reveal">
+        <div class="big-icon">🪢</div><h3>줄넘기</h3><p>제3회 한국체육대학교 총장배 전국 줄넘기대회</p>
+        <div class="highlight">2023.06.06 · 30초 번갈아뛰기 1위<br>30초 양발모아뛰기 1위</div>
+      </article>
+      <article class="activity-card reveal">
+        <div class="big-icon">🏃</div><h3>달리기 · 육상</h3><p>서울특별시교육감 대회 기록</p>
+        <div class="highlight">2025.06.21<br>100m 달리기 17”08 · 멀리뛰기 3.38m</div>
+      </article>
+      <article class="activity-card reveal">
+        <div class="big-icon">🎹</div><h3>피아노</h3><p>음악을 배우며 꾸준히 연습하고 표현하는 경험을 이어갑니다.</p>
+        <div class="highlight">음악 활동 기록</div>
+      </article>
+      <article class="activity-card reveal">
+        <div class="big-icon">🐧</div><h3>뉴스펭귄 후원</h3><p>제공된 문서에 기록된 후원 활동</p>
+        <div class="highlight">2024.11.29 · 뉴스펭귄 후원</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="section-head"><div><div class="kicker">05 · MY JOURNEY</div><h2>성장의 발자취</h2></div><p class="section-desc">시간이 쌓여 경험이 되고, 경험은 다음 도전의 바탕이 됩니다.</p></div>
+    <div class="panel reveal">
+      <div class="timeline">
+        <div class="timeline-item"><b>2022 · 새로운 도전</b><p>수영 대회에 참가하며 다양한 종목의 경험을 쌓기 시작했습니다.</p></div>
+        <div class="timeline-item"><b>2023 · 경험의 확장</b><p>수영 대회와 함께 전국 줄넘기대회에 참가해 두 종목 1위를 기록했습니다.</p></div>
+        <div class="timeline-item"><b>2024 · 꾸준한 성장</b><p>여러 수영 대회에 참가하고 다양한 종목에서 기록과 입상 경험을 쌓았습니다.</p></div>
+        <div class="timeline-item"><b>2025 · 새로운 목표</b><p>수영 대회와 육상 활동에 참여하며 도전의 영역을 넓혔습니다.</p></div>
+        <div class="timeline-item"><b>2027 · 다음 단계</b><p>서울 일원초등학교 졸업 예정. 새로운 환경에서 또 다른 성장을 준비합니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="gallery-note reveal">
+      <div><h3>THE JOURNEY CONTINUES.</h3><p>나의 가능성은 아직 진행 중입니다. 다음 페이지도 기대해 주세요.</p></div>
+      <div class="star">✦</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap footer-inner"><b>HM<span style="color:var(--gold)">.</span></b><small>MY E-PORTFOLIO · GROWING EVERY DAY</small></div></footer>
+
+<script>
+// ============================================================
+// 수정 가이드: 수영 기록은 아래 swimmingRecords 배열에서 추가/수정하세요.
+// year는 필터에 사용되며, events에는 문서에서 확인된 종목·등위·기록만 입력합니다.
+// ============================================================
+const swimmingRecords = [
+ {year:"2022",date:"2022.09.04",grade:"남자 2학년",host:"강북구수영연맹",meet:"제14회 강북구청장배",events:[["자유형 50m","3위","47”82"],["평영 50m","3위","55”96"]]},
+ {year:"2022",date:"2022.10.23",grade:"남자 2학년",host:"이천시수영연맹",meet:"제16회 이천시장배 겸 이천시수영연맹회장배",events:[["계영 200m","1위","3’03”42"],["평영 100m","1위","2’07”22"],["자유형 50m","2위","48”34"]]},
+ {year:"2022",date:"2022.11.13",grade:"남자 2학년",host:"안산시수영연맹",meet:"2022년 안산시장배",events:[["평영 100m","1위","2:04”68"],["평영 50m","3위","58”27"]]},
+ {year:"2022",date:"2022.11.20",grade:"남자 2학년",host:"중랑구수영연맹",meet:"제11회 중랑구청장배 및 연맹회장배",events:[["계영 200m","1위","2’58”49"],["평영 50m","2위","54”01"]]},
+ {year:"2023",date:"2023.06.11",grade:"남자 3학년",host:"광진구수영연맹",meet:"제1회 광진구 수영회장배 유소년수영대회",events:[["평영 25m","1위","23”11"],["배영 25m","1위","23”28"],["계영 100m","1위","1’11”75"]]},
+ {year:"2023",date:"2023.06.18",grade:"남자 3학년",host:"중랑구수영연맹",meet:"제12회 중랑구청장배 및 연맹회장배",events:[["평영 50m","3위","50”56"],["계영 200m","2위","2’38”16"],["혼계영 200m","2위","3’00”96"]]},
+ {year:"2023",date:"2023.07.02",grade:"남자 3학년",host:"성남시수영연맹",meet:"2023년 성남시의회의장배",events:[["평영 50m","1위","50”65"],["평영 100m","1위","1’50”51"]]},
+ {year:"2023",date:"2023.09.03",grade:"남자 3학년",host:"이천시수영연맹",meet:"제17회 이천시장배 겸 이천시수영연맹회장배",events:[["평영 50m","2위","47”99"],["평영 100m","2위","1’43”23"]]},
+ {year:"2024",date:"2024.01.27–28",grade:"남자 4학년",host:"아레나코리아",meet:"2024 아레나 코리아 마스터즈",events:[["평영 100m","2위","1’44”50"]]},
+ {year:"2024",date:"2024.05.11",grade:"남자 4학년",host:"춘천시수영연맹",meet:"제3회 춘천소양강배",events:[["평영 50m","—","47”38"],["계영","—","2’10”89"],["평영 100m","—","1’40”22"]]},
+ {year:"2024",date:"2024.05.19",grade:"남자 4학년",host:"광진구수영연맹",meet:"제1회 광진구청장배",events:[["배영 50m","3위","46”76"],["계영 100m","2위","1:08”46"],["평영 50m","1위","48”49"]]},
+ {year:"2024",date:"2024.07.21",grade:"남자 4학년",host:"성북구수영연맹",meet:"제4회 성북구청장배",events:[["배영 50m","2위","45”48"],["혼계영 200m","3위","2’46”42"],["평영 50m","2위","47”64"]]},
+ {year:"2024",date:"2024.08.03–04",grade:"남자 4학년",host:"서울특별시수영연맹",meet:"제45회 서울특별시장기 수영대회",events:[["혼계영 200m","1위","2:24”22"],["계영 200m","2위","2:10”97"]]},
+ {year:"2024",date:"2024.10.09",grade:"남자 4학년",host:"사단법인 흥사단",meet:"제1회 흥사단 이사장배 유소년 수영대회",events:[["배영 25m","1위","21”01"],["계영 100m","1위","1’09”49"],["평영 50m","2위","44”40"]]},
+ {year:"2024",date:"2024.10.20",grade:"남자 4학년",host:"이천시수영연맹",meet:"제18회 이천시장배 겸 이천시수영연맹회장배",events:[["평영 100m","3위","1’38”13"],["혼계영 200m","1위","2’23”64"],["평영 50m","3위","45”45"]]},
+ {year:"2024",date:"2024.11.09",grade:"남자 4학년",host:"서울특별시교육청",meet:"2024 서울특별시교육청 수영 페스티벌",events:[["배영 50m","—","46”95"],["평영 50m","—","45”11"]]},
+ {year:"2024",date:"2024.11.24",grade:"남자 4학년",host:"송파구수영연맹",meet:"제5회 송파구청장기",events:[["평영 50m","2위","44”84"]]},
+ {year:"2025",date:"2025.04.20",grade:"남자 5학년",host:"안양시수영연맹",meet:"제19회 안양시수영연맹회장배",events:[["평영 25m","2위","20”32"],["혼계영 100m","1위","1’10”32"],["평영 50m","3위","45”38"]]},
+ {year:"2025",date:"2025.07.20",grade:"남자 5학년",host:"화성시수영연맹",meet:"2025 화성특례시 전국 마스터즈 수영대회",events:[["혼계영 200m","3위","2’47”57"],["평영 50m","3위","45”73"]]}
+];
+
+const recordsEl = document.getElementById("records");
+function renderRecords(filter="all"){
+  const list = swimmingRecords.filter(r => filter==="all" || r.year===filter);
+  recordsEl.innerHTML = list.map(r => `
+    <article class="record">
+      <div class="record-top"><time>${r.date}</time><span class="grade">${r.grade}</span></div>
+      <h3>${r.meet}</h3><p class="organizer">${r.host}</p>
+      <div class="event-lines">${r.events.map(e => `<span class="event">${e[0]} · <b class="${e[1]!=="—"?"medal":""}">${e[1]}</b>${e[2] ? " · "+e[2] : ""}</span>`).join("")}</div>
+    </article>`).join("");
+}
+document.getElementById("filters").addEventListener("click",e=>{
+  const btn=e.target.closest("button[data-filter]"); if(!btn)return;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));
+  renderRecords(btn.dataset.filter);
+});
+renderRecords();
+
+const menuBtn=document.getElementById("menuBtn"), nav=document.getElementById("mainNav");
+menuBtn.addEventListener("click",()=>{
+  const open=nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded",String(open));
+});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+  nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");
+}));
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const sections=[...document.querySelectorAll("main section[id]")];
+const navLinks=[...nav.querySelectorAll("a")];
+const activeObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id))});
+},{rootMargin:"-35% 0px -55% 0px"});
+sections.forEach(s=>activeObserver.observe(s));
+</script>
+</body>
+</html>
