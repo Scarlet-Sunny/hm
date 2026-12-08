@@ -82,7 +82,7 @@ function formatTime(sec) {
  
 function renderEventChart(){
  const sel=document.getElementById("eventSelect"),ys=document.getElementById("graphYear");
- const keys=[...new Set(SWIMMING_DATA.filter(r => !/계영|혼계영/.test(r[4])).map(eventGroup))].sort((a,b)=>a.localeCompare(b,"ko"));
+ const keys=[...new Set(SWIMMING_DATA.filter(r => !/계영|혼계영|장거리수영/.test(r[4])).map(eventGroup))].sort((a,b)=>a.localeCompare(b,"ko"));
  const old=sel.value;sel.innerHTML=keys.map(k=>`<option>${k}</option>`).join("");if(keys.includes(old))sel.value=old;
  const years=[...new Set(SWIMMING_DATA.map(r=>r[0]))].sort(),oldY=ys.value||"all";
  ys.innerHTML='<option value="all">전체 연도</option>'+years.map(y=>`<option value="${y}">${y}년</option>`).join("");ys.value=[...years,"all"].includes(oldY)?oldY:"all";
