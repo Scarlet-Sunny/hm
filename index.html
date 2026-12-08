@@ -1,172 +1,188 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1646a0">
-<meta name="description" content="HM의 성장과 도전, 수영 기록과 다양한 활동을 담은 e-포트폴리오">
-<title>HM | e-Portfolio</title>
+<meta name="theme-color" content="#123b91">
+<meta name="description" content="HM의 도전과 성장, 수영 기록과 다양한 활동을 담은 e-포트폴리오">
+<title>HM | My Journey, My Story</title>
 <style>
-:root{--royal:#1646a0;--royal2:#2468d8;--navy:#102b5c;--sky:#eaf3ff;--ice:#f6f9ff;--ink:#182947;--muted:#667895;--line:#dce7f6;--gold:#f2bd38;--silver:#aeb9c8;--bronze:#bd8057;--white:#fff;--shadow:0 18px 48px rgba(18,55,120,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f8fbff,#edf4ff 55%,#fff);color:var(--ink);font-family:Inter,"Pretendard","Noto Sans KR",system-ui,-apple-system,sans-serif;line-height:1.65}
-a{color:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(210,225,248,.8)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:.08em;color:var(--royal);font-size:1.15rem;text-decoration:none}.brand span{color:#83a8e9}
-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}nav a{padding:9px 13px;border-radius:999px;text-decoration:none;font-size:.9rem;font-weight:750;color:#536783;transition:.2s}nav a:hover,nav a.active{background:var(--royal);color:#fff;box-shadow:0 7px 18px #1646a033}
-.menu-btn{display:none;border:0;background:var(--sky);color:var(--royal);border-radius:12px;padding:10px 13px;font-weight:800}
-.hero{padding:44px 0 30px}.hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:34px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#e5efff;color:var(--royal);padding:7px 13px;border-radius:999px;font-size:.78rem;font-weight:900;letter-spacing:.08em}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#3c82ed;box-shadow:0 0 0 5px #3c82ed22}
-h1{font-size:clamp(3.3rem,8vw,6.4rem);line-height:.98;letter-spacing:-.065em;margin:20px 0 14px;color:var(--navy)}h1 em{font-style:normal;color:var(--royal2)}.hero-sub{font-size:1.1rem;color:#526989;max-width:520px}.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.tag{background:white;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#3c5c8d;font-size:.85rem;font-weight:750}
-.hero-art{position:relative}.hero-art:before{content:"";position:absolute;inset:9% -4% -3% 9%;background:linear-gradient(135deg,#c8ddff,#eaf3ff);border-radius:32px;transform:rotate(3deg)}.hero-art img{position:relative;display:block;width:100%;max-height:650px;object-fit:cover;object-position:center 38%;border:8px solid white;border-radius:28px;box-shadow:var(--shadow);animation:float 6s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 54px}.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 18px;box-shadow:0 8px 24px #17458c0a}.stat b{display:block;font-size:1.55rem;color:var(--royal);line-height:1.2}.stat span{font-size:.82rem;color:var(--muted);font-weight:700}
-section{padding:46px 0;scroll-margin-top:90px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.kicker{font-size:.75rem;color:var(--royal2);font-weight:900;letter-spacing:.16em;text-transform:uppercase}.section-head h2{font-size:clamp(1.8rem,4vw,2.65rem);letter-spacing:-.045em;margin:5px 0 0;color:var(--navy)}.section-head p{margin:0;color:var(--muted);max-width:480px;font-size:.92rem}
-.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 32px #1646a00a}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.info-row{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #edf2fa}.info-row:last-child{border:0}.info-row span{color:var(--muted)}.info-row b{text-align:right;color:var(--navy)}
-.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{background:var(--ice);border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:#35598e;font-weight:750;font-size:.88rem}
-.swim-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.swim-toolbar select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;color:var(--ink);font:inherit;font-weight:700}
-.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chart-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0}.chart-card h3{margin:0;color:var(--navy);font-size:1.05rem}.chart-card .sub{font-size:.8rem;color:var(--muted)}.chart-card svg{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}.chart-empty{color:var(--muted);font-size:.9rem;padding:24px 0}
-.result-table-wrap{overflow:auto;margin-top:22px;border:1px solid var(--line);border-radius:18px;background:white}.result-table{width:100%;border-collapse:collapse;min-width:780px;font-size:.86rem}.result-table th{background:#eff5ff;color:#35598e;text-align:left;font-weight:850}.result-table th,.result-table td{padding:12px 13px;border-bottom:1px solid #edf2fa}.result-table tr:last-child td{border-bottom:0}.result-table td:nth-child(2){white-space:nowrap}.medal{display:inline-flex;align-items:center;gap:6px;font-weight:850;white-space:nowrap}.medal svg{width:24px;height:29px;vertical-align:middle}.place{color:#5b6d86;font-weight:700}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.article{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px #1646a00a;transition:.25s}.article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.article .source{font-size:.74rem;font-weight:900;color:var(--royal2);letter-spacing:.08em}.article h3{margin:0;font-size:1.04rem;line-height:1.45;color:var(--navy)}.article p{margin:0;color:var(--muted);font-size:.88rem}.article a{margin-top:auto;text-decoration:none;color:var(--royal);font-weight:850;font-size:.88rem;padding-top:8px}.article a:hover{text-decoration:underline}
-.english-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.english-card{overflow:hidden;background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 30px #1646a00a}.english-cover{min-height:150px;padding:22px;background:linear-gradient(135deg,#123c8d,#3176d7);color:#fff;position:relative;overflow:hidden}.english-cover:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff55;border-radius:50%;right:-24px;top:-55px;box-shadow:0 0 0 20px #ffffff0d,0 0 0 40px #ffffff0a}.english-cover small{font-weight:900;letter-spacing:.16em;color:#c9ddff}.english-cover strong{display:block;font-size:1.35rem;line-height:1.25;max-width:500px;margin-top:13px;position:relative;z-index:1}.english-body{padding:20px}.english-body .date{font-size:.78rem;color:var(--royal2);font-weight:900}.english-body p{color:var(--muted);font-size:.91rem;margin:8px 0 16px}.english-body a{color:var(--royal);font-weight:900;text-decoration:none}
-.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.timeline-item{background:white;border:1px solid var(--line);border-radius:18px;padding:19px}.timeline-item .date{color:var(--royal2);font-weight:900;font-size:.82rem}.timeline-item h3{margin:6px 0;color:var(--navy);font-size:1rem}.timeline-item p{margin:0;color:var(--muted);font-size:.88rem}
-footer{margin-top:35px;background:#102b5c;color:#dceaff;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:18px;align-items:center}.foot b{font-size:1.1rem;color:#fff}.foot small{color:#b6c9e8}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:600px;margin:auto}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.chart-grid,.english-grid,.profile-grid,.timeline{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.nav{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 0}.menu-btn{display:block}nav{display:none;width:100%;padding:5px 0 8px}nav.open{display:flex}nav a{flex:1;text-align:center;min-width:90px}.hero{padding-top:25px}}
-@media(max-width:480px){.wrap{width:min(100% - 24px,1160px)}.panel{padding:18px}.hero-art img{border-width:5px}.stats{gap:9px}.stat{padding:13px}.stat b{font-size:1.3rem}.foot{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+:root{--navy:#102b63;--royal:#1749a8;--blue:#2872df;--sky:#eaf3ff;--ice:#f6f9ff;--white:#fff;--ink:#17243b;--muted:#65738b;--gold:#ffd05a;--line:#dce6f5;--shadow:0 18px 55px rgba(16,45,104,.12);--radius:24px;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--ice);color:var(--ink);font-family:Inter,"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:950;letter-spacing:.1em;color:var(--royal);font-size:1.3rem}.brand i{color:var(--gold);font-style:normal}nav{display:flex;gap:20px;align-items:center}nav a{font-size:.82rem;font-weight:850;color:#52627e;transition:.2s}nav a:hover,nav a.active{color:var(--royal)}.menu-btn{display:none;border:0;background:var(--sky);color:var(--royal);padding:9px 13px;border-radius:12px;font-weight:850}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#0b2868,#1749a8 57%,#3684ed);color:white;padding:64px 0 72px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}.hero:before{width:470px;height:470px;right:-130px;top:-250px}.hero:after{width:280px;height:280px;left:-120px;bottom:-190px}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr .9fr;gap:55px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#dce9ff;font-size:.78rem;font-weight:900;letter-spacing:.17em}.eyebrow:before{content:"";width:28px;height:2px;background:var(--gold)}h1{font-size:clamp(3.5rem,8vw,6.7rem);line-height:.94;letter-spacing:-.07em;margin:22px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero-lead{font-size:clamp(1.05rem,2vw,1.3rem);color:#e4edff;max-width:520px;margin:0 0 28px}.hero-tags{display:flex;flex-wrap:wrap;gap:9px}.pill{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);padding:8px 13px;border-radius:99px;font-size:.8rem;font-weight:800}.hero-image{position:relative}.hero-image img{display:block;width:100%;max-height:640px;object-fit:cover;object-position:center 34%;border:7px solid rgba(255,255,255,.94);border-radius:28px;box-shadow:0 25px 70px rgba(0,0,0,.28);transform:rotate(1deg)}.image-note{position:absolute;bottom:-18px;left:-20px;background:var(--gold);color:var(--navy);padding:12px 18px;border-radius:14px;font-weight:950;box-shadow:var(--shadow);transform:rotate(-3deg)}
+section{padding:84px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}.kicker{color:var(--blue);font-weight:950;letter-spacing:.15em;font-size:.73rem}.section-head h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;letter-spacing:-.05em;margin:8px 0 0;color:var(--navy)}.section-desc{max-width:510px;color:var(--muted);margin:0}.panel,.activity-card,.article-card,.record{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel{padding:30px}.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.statement{font-size:1.35rem;font-weight:900;line-height:1.5;color:var(--navy);margin:0}.statement strong{color:var(--blue)}.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.fact{background:var(--ice);padding:15px;border-radius:15px}.fact small{display:block;color:var(--muted);font-weight:800;margin-bottom:4px}.fact b{color:var(--navy)}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:22px}.stat{background:var(--navy);color:white;border-radius:19px;padding:20px}.stat strong{display:block;font-size:1.8rem;line-height:1.1;color:var(--gold)}.stat span{font-size:.8rem;color:#d8e5ff}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.skill{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;min-height:155px;transition:.25s}.skill:hover,.article-card:hover,.activity-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.skill .num{font-size:.72rem;font-weight:950;color:var(--blue);letter-spacing:.12em}.skill h3{margin:11px 0 5px;color:var(--navy);font-size:1.1rem}.skill p{margin:0;color:var(--muted);font-size:.87rem}
+.swim{background:linear-gradient(180deg,#edf4ff,#f8faff)}.swim-summary{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}.summary-chip{background:white;border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--muted);font-size:.85rem}.summary-chip b{color:var(--royal)}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 28px}.chart-card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}.chart-card h3{margin:0;color:var(--navy);font-size:1.05rem}.chart-card p{font-size:.78rem;color:var(--muted);margin:3px 0 12px}.chart-wrap{height:250px;position:relative}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-empty{display:grid;place-items:center;height:100%;color:var(--muted);font-size:.85rem;text-align:center;background:var(--ice);border-radius:12px;padding:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.filter{border:1px solid #cbd9ef;background:white;color:#53647e;padding:8px 14px;border-radius:99px;font-weight:850;cursor:pointer;transition:.2s}.filter.active,.filter:hover{background:var(--royal);border-color:var(--royal);color:white}.records{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.record{padding:20px;box-shadow:none;border-radius:18px}.record-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.record time{font-size:.78rem;color:var(--blue);font-weight:950}.grade{font-size:.72rem;background:var(--sky);color:var(--royal);padding:5px 9px;border-radius:99px;font-weight:950;white-space:nowrap}.record h3{font-size:1rem;margin:9px 0 3px;color:var(--navy)}.organizer{font-size:.8rem;color:var(--muted);margin:0 0 12px}.event-lines{display:flex;flex-wrap:wrap;gap:6px}.event{background:#f2f6fc;border-radius:8px;padding:5px 8px;font-size:.77rem;color:#40516d}.medal{color:#956400;font-weight:950}.note{font-size:.78rem;color:var(--muted);margin-top:15px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.activity-card{padding:27px;transition:.22s}.big-icon{font-size:2rem}.activity-card h3{font-size:1.3rem;color:var(--navy);margin:8px 0 4px}.activity-card p{color:var(--muted);margin:0}.highlight{margin-top:15px;padding:14px 16px;background:var(--sky);border-radius:13px;color:var(--royal);font-weight:850;font-size:.9rem}
+.article-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.article-card{padding:22px;transition:.22s;box-shadow:none}.article-card .date{font-size:.76rem;font-weight:950;color:var(--blue)}.article-card h3{font-size:1.12rem;line-height:1.4;color:var(--navy);margin:9px 0}.article-card p{font-size:.86rem;color:var(--muted);margin:0 0 15px}.read-link{display:inline-flex;align-items:center;gap:7px;color:var(--royal);font-weight:950;font-size:.84rem}.read-link:after{content:"↗";transition:.2s}.read-link:hover:after{transform:translate(3px,-3px)}
+.timeline{position:relative;margin:8px 0 0 8px;padding-left:27px;border-left:2px solid #c9d9f4}.timeline-item{position:relative;padding:0 0 22px}.timeline-item:before{content:"";position:absolute;left:-35px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:4px solid white;box-shadow:0 0 0 2px #b9cef1}.timeline-item b{color:var(--navy)}.timeline-item p{margin:4px 0 0;color:var(--muted);font-size:.9rem}.banner{background:linear-gradient(120deg,#102b63,#1d58bd);color:white;border-radius:24px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h3{font-size:1.5rem;margin:0 0 5px}.banner p{margin:0;color:#d9e6ff}.banner .star{font-size:3.2rem;color:var(--gold)}footer{background:#0b204d;color:#d5e2fb;padding:30px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}footer b{font-size:1.2rem;letter-spacing:.1em;color:white}footer small{color:#aebfdf}.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero-grid,.intro-grid{grid-template-columns:1fr}.hero-grid{gap:35px}.hero-image{max-width:570px;margin:auto}.skill-grid{grid-template-columns:repeat(2,1fr)}nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 22px 22px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}nav.open{display:flex}.menu-btn{display:block}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.nav{height:66px}nav{top:66px}.hero{padding:48px 0 60px}.hero-image img{border-width:5px;border-radius:20px}.image-note{left:5px}.section-head{display:block}.section-desc{margin-top:12px}section{padding:62px 0}.skill-grid,.records,.two-col,.article-grid,.chart-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.stat{padding:16px}.stat strong{font-size:1.55rem}.panel,.activity-card{padding:22px}.chart-wrap{height:230px}.banner{padding:24px}.banner .star{font-size:2.4rem}.footer-inner{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#home">HM<span>.</span> PORTFOLIO</a>
-<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">MENU ☰</button>
-<nav id="mainNav">
-<a href="#profile">Profile</a><a href="#swimming">Swimming</a><a href="#favorit">Favorit</a><a href="#journalism">Journalism</a><a href="#sports">Sports</a><a href="#piano">Piano</a>
-</nav></div></header>
+<a class="brand" href="#home">HM<i>.</i></a>
+<nav id="mainNav" aria-label="주요 메뉴">
+<a href="#about">PROFILE</a><a href="#swimming">SWIMMING</a><a href="#sports">SPORTS</a><a href="#journalism">JOURNALISM</a><a href="#music">MUSIC</a><a href="#journey">GROWTH</a>
+</nav><button class="menu-btn" id="menuBtn" aria-expanded="false">MENU</button>
+</div></header>
 <main>
-<div class="wrap" id="home">
-<section class="hero">
-<div class="hero-grid">
-<div><span class="eyebrow">MY GROWTH, MY STORY</span><h1>HELLO,<br><em>HM.</em></h1>
-<p class="hero-sub">도전하고, 기록하고, 성장하는 나의 이야기.<br>수영장에서의 도전부터 글쓰기와 음악까지, HM의 발자취를 담았습니다.</p>
-<div class="hero-tags"><span class="tag">SWIMMER</span><span class="tag">JUNIOR JOURNALIST</span><span class="tag">MUSIC LOVER</span></div></div>
-<div class="hero-art"><img src="images/HM.png" alt="수영대회 무대 앞에 선 HM의 일러스트"></div>
-</div>
-<div class="stats">
-<div class="stat"><b id="swimCount">—</b><span>수영 대회 기록 항목</span></div>
-<div class="stat"><b>3</b><span>뉴스펭귄 기사</span></div>
-<div class="stat"><b>2</b><span>영문 기사</span></div>
-<div class="stat"><b>1위 × 2</b><span>전국 줄넘기대회</span></div>
-</div>
-</section>
-
-<section id="profile" class="reveal">
-<div class="section-head"><div><div class="kicker">01 / PROFILE</div><h2>About HM</h2></div><p>작은 도전들이 모여 지금의 나를 만듭니다.</p></div>
-<div class="profile-grid">
-<div class="panel"><div class="info-row"><span>이름</span><b>HM</b></div><div class="info-row"><span>학력</span><b>서울 일원초등학교 졸업 예정</b></div><div class="info-row"><span>졸업 예정</span><b>2027년 2월</b></div><div class="info-row"><span>리더십</span><b>2025년 2학기 학급 어린이회 회장</b></div></div>
-<div class="panel"><h3 style="margin:0 0 14px;color:var(--navy)">Core Interests</h3><div class="pills"><span class="pill">수영</span><span class="pill">줄넘기</span><span class="pill">기자 활동</span><span class="pill">피아노</span><span class="pill">영어 기사</span><span class="pill">뉴스펭귄 후원</span></div><p style="color:var(--muted);font-size:.9rem;margin:18px 0 0">2024년 11월 29일 뉴스펭귄 후원</p></div>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow">MY E-PORTFOLIO · 2026</div><h1>HELLO,<br>I’M <em>HM.</em></h1>
+<p class="hero-lead">도전하고, 배우고, 성장하는 나의 이야기.<br>수영장에서의 기록부터 글쓰기와 음악까지, 나의 가능성을 기록합니다.</p>
+<div class="hero-tags"><span class="pill">SWIMMING</span><span class="pill">JOURNALISM</span><span class="pill">JUMP ROPE</span><span class="pill">PIANO</span></div></div>
+<div class="hero-image"><img src="images/hm-hero.png" alt="HM의 수영대회 기념 일러스트"><div class="image-note">KEEP CHALLENGING! ✦</div></div>
 </div></section>
 
-<section id="swimming" class="reveal">
-<div class="section-head"><div><div class="kicker">02 / SWIMMING</div><h2>기록으로 보는 성장</h2></div><p>개인 종목은 영법과 거리별로 나누어 기록 추이를 표시합니다. 시간이 짧아질수록 기록이 향상된 것입니다.</p></div>
-<div class="panel">
-<div class="swim-toolbar"><select id="strokeFilter" aria-label="영법 선택"><option value="all">전체 영법</option><option value="평영">평영</option><option value="자유형">자유형</option><option value="배영">배영</option><option value="개인혼영">개인혼영</option></select><select id="distanceFilter" aria-label="거리 선택"><option value="all">전체 거리</option><option value="25m">25m</option><option value="50m">50m</option><option value="100m">100m</option></select></div>
+<section id="about"><div class="wrap">
+<div class="section-head"><div><div class="kicker">01 · PROFILE</div><h2>나를 소개합니다</h2></div><p class="section-desc">다양한 분야에 도전하며 경험을 쌓고, 매일 조금씩 성장하고 있습니다.</p></div>
+<div class="intro-grid">
+<div class="panel reveal"><p class="statement">“꾸준히 도전하고 경험하며<br><strong>나만의 가능성을 넓혀가는 HM</strong>입니다.”</p><div class="facts">
+<div class="fact"><small>NAME</small><b>HM</b></div><div class="fact"><small>SCHOOL</small><b>서울 일원초등학교</b></div>
+<div class="fact"><small>EDUCATION</small><b>2027년 2월 졸업 예정</b></div><div class="fact"><small>LEADERSHIP</small><b>2025년 2학기 학급 어린이회 회장</b></div>
+</div></div>
+<div class="panel reveal"><div class="kicker">MY INTERESTS</div><h3 style="font-size:1.4rem;color:var(--navy);margin:10px 0">스포츠와 글쓰기, 음악</h3><p style="color:var(--muted);margin:0">수영과 줄넘기로 도전 정신을 기르고, 기자 활동과 영어 기사 쓰기를 통해 생각을 표현합니다. 피아노 연주에도 꾸준히 도전하고 있습니다.</p></div>
+</div>
+<div class="stat-grid">
+<div class="stat"><strong>2022–26</strong><span>수영 대회 기록 기간</span></div><div class="stat"><strong>6학년</strong><span>최근 기록 기준 학년</span></div><div class="stat"><strong>2회</strong><span>코리아중앙데일리 기사</span></div><div class="stat"><strong>1위</strong><span>줄넘기 2개 종목</span></div>
+</div>
+</div></section>
+
+<section id="swimming" class="swim"><div class="wrap">
+<div class="section-head"><div><div class="kicker">02 · SWIMMING</div><h2>수영, 기록으로 보는 성장</h2></div><p class="section-desc">개인 종목 기록만 추려 종목·거리별로 추이를 표시합니다. 계영·혼계영 등 단체전 기록은 개인 기록 그래프에서 제외했습니다.</p></div>
+<div class="swim-summary"><div class="summary-chip">기록 기간 <b>2022.09 – 2026.12</b></div><div class="summary-chip">개인 종목 <b>자유형 · 평영 · 배영</b></div><div class="summary-chip">거리별 <b>25m · 50m · 100m</b></div></div>
 <div class="chart-grid" id="chartGrid"></div>
-<div class="result-table-wrap"><table class="result-table"><thead><tr><th>일시</th><th>대회</th><th>종목</th><th>등위</th><th>기록</th></tr></thead><tbody id="swimRows"></tbody></table></div>
+<div class="filters" id="yearFilters"><button class="filter active" data-year="all">전체 연도</button><button class="filter" data-year="2022">2022</button><button class="filter" data-year="2023">2023</button><button class="filter" data-year="2024">2024</button><button class="filter" data-year="2025">2025</button><button class="filter" data-year="2026">2026</button></div>
+<div class="records" id="swimRecords"></div>
+<p class="note">그래프는 같은 영법·같은 거리의 개인 기록만 초 단위로 환산해 표시합니다. 시간이 낮아질수록 기록이 단축된 것입니다. 원본 문서에서 등위가 비어 있는 항목은 ‘등위 미기재’로 표시했습니다. 단체전 기록은 대회 내역에서 확인할 수 있습니다.</p>
 </div></section>
 
-<section id="favorit" class="reveal">
-<div class="section-head"><div><div class="kicker">03 / FAVORIT</div><h2>Favorit</h2></div><p>HM이 꾸준히 도전하고 즐기는 활동들.</p></div>
-<div class="timeline">
-<div class="timeline-item"><div class="date">2024.11.29</div><h3>뉴스펭귄 후원</h3><p>어린이의 시선으로 환경과 생명에 관심을 이어갑니다.</p></div>
-<div class="timeline-item"><div class="date">2025년 2학기</div><h3>학급 어린이회 회장</h3><p>친구들과 함께하는 학교생활 속에서 리더십을 경험했습니다.</p></div>
-<div class="timeline-item"><div class="date">2023.06.06</div><h3>전국 줄넘기대회 1위</h3><p>30초 번갈아뛰기 · 30초 양발모아뛰기 두 종목 1위.</p></div>
-<div class="timeline-item"><div class="date">2026</div><h3>수영과 다양한 도전</h3><p>종목별 기록을 쌓으며 꾸준히 자신의 한계에 도전하고 있습니다.</p></div>
+<section id="sports"><div class="wrap">
+<div class="section-head"><div><div class="kicker">03 · OTHER SPORTS</div><h2>수영 외의 도전</h2></div><p class="section-desc">다른 스포츠 종목에서도 목표를 세우고 도전했습니다.</p></div>
+<div class="two-col">
+<article class="activity-card reveal"><div class="big-icon">🪢</div><h3>전국 줄넘기대회</h3><p>제3회 한국체육대학교 총장배 전국 줄넘기대회</p><div class="highlight">2023.06.06<br>30초 번갈아뛰기 · 1위<br>30초 양발모아뛰기 · 1위</div></article>
+<article class="activity-card reveal"><div class="big-icon">🏃</div><h3>달리기 · 멀리뛰기</h3><p>서울특별시교육감 대회</p><div class="highlight">2025.06.21<br>100m 달리기 · 17”08<br>멀리뛰기 · 3.38m</div></article>
+</div></div></section>
+
+<section id="journalism"><div class="wrap">
+<div class="section-head"><div><div class="kicker">04 · JOURNALISM</div><h2>기자 활동과 영어 기사</h2></div><p class="section-desc">코리아중앙데일리의 Student Voices / Student Voice에 게재된 기사입니다. 제목을 누르면 원문으로 이동합니다.</p></div>
+<div class="article-grid">
+<article class="article-card reveal"><div class="date">2024.11.18 · KOREA JOONGANG DAILY</div><h3>Can You Believe It or Not</h3><p>Student Voices · 영어 기사</p><a class="read-link" href="https://www.koreajoongangdaily.com/opinion/student-voices-can-you-believe-it-or-not/11248905" target="_blank" rel="noopener">기사 원문 읽기</a></article>
+<article class="article-card reveal"><div class="date">2026.06.16 · KOREA JOONGANG DAILY</div><h3>A dangerous dog, a ferocious boar, a slithering mamushi and a dive-bombing hornet</h3><p>Student Voice · 영어 기사</p><a class="read-link" href="https://www.koreajoongangdaily.com/opinion/studentvoice-a-dangerous-dog-a-ferocious-boar-a-slithering-mamushi-and-a-divebombing-hornet/12625873" target="_blank" rel="noopener">기사 원문 읽기</a></article>
+</div>
+<div class="panel reveal" style="margin-top:18px"><div class="kicker">NEWS PENGUIN · SUPPORT</div><h3 style="color:var(--navy);margin:8px 0">뉴스펭귄 후원 및 관심 기사</h3><p style="color:var(--muted);margin:0 0 12px">2024년 11월 29일 뉴스펭귄 후원. Word 문서에 기록된 관심 기사 제목입니다.</p><ul style="margin:0;padding-left:20px;color:#42516a"><li>[아무것도 사지 않는 날] 어른 잘못에 아이들이 사과했다</li><li>'바다신문' 만든 아이들이 뉴스펭귄에 연락한 이유</li><li>[펭귄의 눈] 아이들 마음 속 멸종위기 동물</li></ul></div>
 </div></section>
 
-<section id="journalism" class="reveal">
-<div class="section-head"><div><div class="kicker">04 / JOURNALISM</div><h2>Stories & Journalism</h2></div><p>기사 제목을 누르면 각 매체의 원문으로 이동합니다.</p></div>
-<h3 style="color:var(--navy);margin:0 0 14px">NewsPenguin</h3>
-<div class="cards" id="newsCards"></div>
-<h3 style="color:var(--navy);margin:34px 0 14px">English Articles · Korea JoongAng Daily</h3>
-<div class="english-grid">
-<article class="english-card"><div class="english-cover"><small>STUDENT VOICE · 2024.11.18</small><strong>Can You Believe It or Not</strong></div><div class="english-body"><div class="date">KOREA JOONGANG DAILY</div><p>학생의 시선으로 ‘믿을 수 있을까, 아닐까?’라는 질문을 던지는 Student Voice 기고문입니다. 원문에서 HM의 영어 글을 읽어볼 수 있습니다.</p><a href="https://www.koreajoongangdaily.com/opinion/student-voices-can-you-believe-it-or-not/11248905" target="_blank" rel="noopener">Read the original article ↗</a></div></article>
-<article class="english-card"><div class="english-cover"><small>STUDENT VOICE · 2026.06.16</small><strong>A dangerous dog, a ferocious boar, a slithering mamushi and a dive-bombing hornet</strong></div><div class="english-body"><div class="date">KOREA JOONGANG DAILY</div><p>위험한 개, 사나운 멧돼지, 땅을 기어 다니는 살무사, 급강하하는 말벌 등 야생 동물과 마주칠 때의 위험을 다룬 글입니다.</p><a href="https://www.koreajoongangdaily.com/opinion/studentvoice-a-dangerous-dog-a-ferocious-boar-a-slithering-mamushi-and-a-divebombing-hornet/12625873" target="_blank" rel="noopener">Read the original article ↗</a></div></article>
-</div></section>
+<section id="music"><div class="wrap">
+<div class="section-head"><div><div class="kicker">05 · MUSIC & LEADERSHIP</div><h2>음악과 리더십</h2></div><p class="section-desc">음악 활동과 학교 공동체에서 맡았던 역할도 나의 성장 기록입니다.</p></div>
+<div class="two-col">
+<article class="activity-card reveal"><div class="big-icon">🎹</div><h3>피아노 · 시티음악콩쿠르</h3><p>경기아트앤뮤직 주최</p><div class="highlight">2026.07.25<br>D. Alexander – Gallactica<br>수상: 차상</div></article>
+<article class="activity-card reveal"><div class="big-icon">🏅</div><h3>학급 어린이회 회장</h3><p>2025년 2학기</p><div class="highlight">학급 어린이회 회장으로 활동</div></article>
+</div></div></section>
 
-<section id="sports" class="reveal">
-<div class="section-head"><div><div class="kicker">05 / SPORTS</div><h2>Beyond the Pool</h2></div><p>수영 외에도 다양한 스포츠에 도전했습니다.</p></div>
-<div class="profile-grid">
-<div class="panel"><h3 style="margin:0 0 12px;color:var(--navy)">줄넘기</h3><div class="info-row"><span>2023.06.06 · 30초 번갈아뛰기</span><span class="medal"><b>🥇 1위</b></span></div><div class="info-row"><span>2023.06.06 · 30초 양발모아뛰기</span><span class="medal"><b>🥇 1위</b></span></div><p style="color:var(--muted);font-size:.85rem">제3회 한국체육대학교 총장배 전국 줄넘기대회</p></div>
-<div class="panel"><h3 style="margin:0 0 12px;color:var(--navy)">육상 · 2025.06.21</h3><div class="info-row"><span>100m 달리기</span><b>17.08초</b></div><div class="info-row"><span>멀리뛰기</span><b>3.38m</b></div><p style="color:var(--muted);font-size:.85rem">서울특별시교육감 대회</p></div>
+<section id="journey"><div class="wrap">
+<div class="section-head"><div><div class="kicker">06 · GROWTH</div><h2>성장의 타임라인</h2></div><p class="section-desc">대회와 활동을 통해 경험한 도전의 순간들입니다.</p></div>
+<div class="panel reveal"><div class="timeline">
+<div class="timeline-item"><b>2022 · 수영 시작과 대회 경험</b><p>남자 2학년으로 수영 대회에 참가하고 자유형·평영 개인 종목과 계영에 도전했습니다.</p></div>
+<div class="timeline-item"><b>2023 · 스포츠 영역 확장</b><p>수영 대회 참가와 함께 전국 줄넘기대회 두 종목에서 1위를 기록했습니다.</p></div>
+<div class="timeline-item"><b>2024 · 수영 종목과 활동의 확장</b><p>평영·배영 및 계영·혼계영 등 다양한 종목에 참가했습니다. 뉴스펭귄 후원도 시작했습니다.</p></div>
+<div class="timeline-item"><b>2025 · 기자 활동과 리더십</b><p>영어 기사 활동, 학급 어린이회 회장, 육상 및 수영 대회에 참여했습니다.</p></div>
+<div class="timeline-item"><b>2026 · 새로운 도전과 성취</b><p>6학년 수영 기록을 이어가고, 코리아중앙데일리 기사와 피아노 콩쿠르 활동을 기록했습니다.</p></div>
+<div class="timeline-item"><b>2027 · 다음 단계</b><p>서울 일원초등학교 졸업 예정. 새로운 배움과 도전을 준비합니다.</p></div>
+</div></div>
 </div></section>
+<section><div class="wrap"><div class="banner reveal"><div><h3>THE JOURNEY CONTINUES.</h3><p>오늘의 기록이 내일의 가능성이 됩니다.</p></div><div class="star">✦</div></div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><b>HM<i style="color:var(--gold)">.</i></b><small>MY E-PORTFOLIO · GROWING EVERY DAY</small></div></footer>
 
-<section id="piano" class="reveal">
-<div class="section-head"><div><div class="kicker">06 / MUSIC</div><h2>Music & Piano</h2></div><p>스포츠와 다른 방식으로 집중력과 표현력을 키우는 시간.</p></div>
-<div class="panel"><div class="info-row"><span>일시</span><b>2026.07.25</b></div><div class="info-row"><span>주최</span><b>경기아트앤뮤직</b></div><div class="info-row"><span>콩쿠르</span><b>시티음악콩쿠르</b></div><div class="info-row"><span>곡명</span><b>D. Alexander – Gallactica</b></div><div class="info-row"><span>수상</span><b>차상</b></div></div>
-</section>
-</div></main>
-<footer><div class="wrap foot"><div><b>HM. e-Portfolio</b><br><small>Every effort becomes a part of my story.</small></div><small>Built with curiosity · Updated from portfolio source document</small></div></footer>
 <script>
-/* =========================================================
-   HM PORTFOLIO DATA
-   이후 수정할 때는 아래 swimData / newsData 항목을 편집하세요.
-   시간 표기는 원본 Word 문서의 기록을 그대로 사용합니다.
-   ========================================================= */
-const swimData = [{"grade": "남자 2학년", "date": "2022.09.04", "organization": "강북구수영연맹", "meet": "14회 강북구청장배", "event": "자유형 50m", "rank": "3위", "time": "47”82"}, {"grade": "남자 2학년", "date": "2022.09.04", "organization": "강북구수영연맹", "meet": "14회 강북구청장배", "event": "평영   50m", "rank": "3위", "time": "55”96"}, {"grade": "남자 2학년", "date": "2022.10.23", "organization": "이천시수영연맹", "meet": "제 16회 이천시장배 겸 이천시수영맹회장배", "event": "계영 200m", "rank": "1위", "time": "3’03”42"}, {"grade": "남자 2학년", "date": "2022.10.23", "organization": "이천시수영연맹", "meet": "제 16회 이천시장배 겸 이천시수영맹회장배", "event": "평영 100m", "rank": "1위", "time": "2’07”22"}, {"grade": "남자 2학년", "date": "2022.10.23", "organization": "이천시수영연맹", "meet": "제 16회 이천시장배 겸 이천시수영맹회장배", "event": "자유형 50m", "rank": "2위", "time": "48”34"}, {"grade": "남자 2학년", "date": "2022.11.13", "organization": "안산시수영연맹", "meet": "2022년 안산시장배", "event": "평영 100m", "rank": "1위", "time": "2:04”68"}, {"grade": "남자 2학년", "date": "2022.11.13", "organization": "안산시수영연맹", "meet": "2022년 안산시장배", "event": "평영 50m", "rank": "3위", "time": "58”27"}, {"grade": "남자 2학년", "date": "2022.11.20", "organization": "중랑구수영연맹", "meet": "제11회 중랑구청장배 및 연맹회장배", "event": "계영 200m", "rank": "1위", "time": "2’58”49"}, {"grade": "남자 2학년", "date": "2022.11.20", "organization": "중랑구수영연맹", "meet": "제11회 중랑구청장배 및 연맹회장배", "event": "평영 50m", "rank": "2위", "time": "54”01"}, {"grade": "남자 3학년", "date": "2023.06.11", "organization": "광진구수영연맹", "meet": "제1회 광진구 수영회장배 유소년수영대회", "event": "평영 25m", "rank": "1위", "time": "23”11"}, {"grade": "남자 3학년", "date": "2023.06.11", "organization": "광진구수영연맹", "meet": "제1회 광진구 수영회장배 유소년수영대회", "event": "배영 25m", "rank": "1위", "time": "23”28"}, {"grade": "남자 3학년", "date": "2023.06.11", "organization": "광진구수영연맹", "meet": "제1회 광진구 수영회장배 유소년수영대회", "event": "계영 100m", "rank": "1위", "time": "1’11”75"}, {"grade": "남자 3학년", "date": "2023.06.18", "organization": "중랑구수영연맹", "meet": "제12회 중랑구청장배 및 연맹회장배", "event": "평영 50m", "rank": "3위", "time": "50”56"}, {"grade": "남자 3학년", "date": "2023.06.18", "organization": "중랑구수영연맹", "meet": "제12회 중랑구청장배 및 연맹회장배", "event": "계영 200m", "rank": "2위", "time": "2’38”16"}, {"grade": "남자 3학년", "date": "2023.06.18", "organization": "중랑구수영연맹", "meet": "제12회 중랑구청장배 및 연맹회장배", "event": "혼계영 200m", "rank": "2위", "time": "3’00”96"}, {"grade": "남자 3학년", "date": "2023.07.02", "organization": "성남시수영연맹", "meet": "2023년 성남시의회의장배", "event": "평영 50m", "rank": "1위", "time": "50”65"}, {"grade": "남자 3학년", "date": "2023.07.02", "organization": "성남시수영연맹", "meet": "2023년 성남시의회의장배", "event": "평영 100m", "rank": "1위", "time": "1’50”51"}, {"grade": "남자 3학년", "date": "2023.09.03", "organization": "이천시수영연맹", "meet": "제17회 이천시장배 겸 이천시수영연맹회장배", "event": "평영 50m", "rank": "2위", "time": "47”99"}, {"grade": "남자 3학년", "date": "2023.09.03", "organization": "이천시수영연맹", "meet": "제17회 이천시장배 겸 이천시수영연맹회장배", "event": "평영 100m", "rank": "2위", "time": "1’43”23"}, {"grade": "남자 4학년", "date": "2024.01.27~28", "organization": "아레나코리아", "meet": "2024아레나 코리아 마스터즈", "event": "평영 100m", "rank": "2위", "time": "1’44”50"}, {"grade": "남자 4학년", "date": "2024.05.11", "organization": "춘천시수영연맹", "meet": "제3회 춘천소양강배", "event": "평영 50m", "rank": "", "time": "47”38"}, {"grade": "남자 4학년", "date": "2024.05.11", "organization": "춘천시수영연맹", "meet": "제3회 춘천소양강배", "event": "계영", "rank": "", "time": "2’10”89"}, {"grade": "남자 4학년", "date": "2024.05.11", "organization": "춘천시수영연맹", "meet": "제3회 춘천소양강배", "event": "평영 100m", "rank": "", "time": "1’40”22"}, {"grade": "남자 4학년", "date": "2024.05.19", "organization": "광진구수영연맹", "meet": "제1회 광진구청장배", "event": "배영 50m", "rank": "3위", "time": "46”76"}, {"grade": "남자 4학년", "date": "2024.05.19", "organization": "광진구수영연맹", "meet": "제1회 광진구청장배", "event": "계영 100m", "rank": "2위", "time": "1:08”46"}, {"grade": "남자 4학년", "date": "2024.05.19", "organization": "광진구수영연맹", "meet": "제1회 광진구청장배", "event": "평영 50m", "rank": "1위", "time": "48”49"}, {"grade": "남자 4학년", "date": "2024.07.21", "organization": "성북구수영연맹", "meet": "제4회 성북구청장배", "event": "배영 50m", "rank": "2위", "time": "45”48"}, {"grade": "남자 4학년", "date": "2024.07.21", "organization": "성북구수영연맹", "meet": "제4회 성북구청장배", "event": "혼계영 200m", "rank": "3위", "time": "2’46”42"}, {"grade": "남자 4학년", "date": "2024.07.21", "organization": "성북구수영연맹", "meet": "제4회 성북구청장배", "event": "평영 50m", "rank": "2위", "time": "47”64"}, {"grade": "남자 4학년", "date": "2024.08.03~04", "organization": "서울특별시수영연맹", "meet": "제45회 서울특별시장기 수영대회", "event": "혼계영 200m", "rank": "1위", "time": "2:24”22"}, {"grade": "남자 4학년", "date": "2024.08.03~04", "organization": "서울특별시수영연맹", "meet": "제45회 서울특별시장기 수영대회", "event": "계영 200m", "rank": "2위", "time": "2:10”97"}, {"grade": "남자 4학년", "date": "2024.10.09", "organization": "사단법인 흥사단", "meet": "제 1회 흥사단 이사장배 유소년 수영대회", "event": "배영 25m", "rank": "1위", "time": "21”01"}, {"grade": "남자 4학년", "date": "2024.10.09", "organization": "사단법인 흥사단", "meet": "제 1회 흥사단 이사장배 유소년 수영대회", "event": "계영 100m", "rank": "1위", "time": "1’09”49"}, {"grade": "남자 4학년", "date": "2024.10.09", "organization": "사단법인 흥사단", "meet": "제 1회 흥사단 이사장배 유소년 수영대회", "event": "평영 50m", "rank": "2위", "time": "44”40"}, {"grade": "남자 4학년", "date": "2024.10.20", "organization": "이천시수영연맹", "meet": "제 18회 이천시장배 겸이천시수영연맹회장배", "event": "평영 100m", "rank": "3위", "time": "1’38”13"}, {"grade": "남자 4학년", "date": "2024.10.20", "organization": "이천시수영연맹", "meet": "제 18회 이천시장배 겸이천시수영연맹회장배", "event": "혼계영 200m", "rank": "1위", "time": "2’23”64"}, {"grade": "남자 4학년", "date": "2024.10.20", "organization": "이천시수영연맹", "meet": "제 18회 이천시장배 겸이천시수영연맹회장배", "event": "평영 50m", "rank": "3위", "time": "45”45"}, {"grade": "남자 4학년", "date": "2024.11.09", "organization": "서울특별시교육청", "meet": "2024 서울특별시교육청 수영 페스티벌", "event": "배영 50m", "rank": "", "time": "46”95"}, {"grade": "남자 4학년", "date": "2024.11.09", "organization": "서울특별시교육청", "meet": "2024 서울특별시교육청 수영 페스티벌", "event": "평영 50m", "rank": "", "time": "45”11"}, {"grade": "남자 4학년", "date": "2024.11.24", "organization": "송파구수영연맹", "meet": "제 5회 송파구청장기", "event": "평영 50m", "rank": "2위", "time": "44”84"}, {"grade": "남자 5학년", "date": "2025.04.20", "organization": "안양시수영연맹", "meet": "제 19회 안양시수영연맹회장배", "event": "평영 25m", "rank": "2위", "time": "20”32"}, {"grade": "남자 5학년", "date": "2025.04.20", "organization": "안양시수영연맹", "meet": "제 19회 안양시수영연맹회장배", "event": "혼계영 100m", "rank": "1위", "time": "1’10”32"}, {"grade": "남자 5학년", "date": "2025.04.20", "organization": "안양시수영연맹", "meet": "제 19회 안양시수영연맹회장배", "event": "평영 50m", "rank": "3위", "time": "45”38"}, {"grade": "남자 5학년", "date": "2025.07.20", "organization": "화성시수영연맹", "meet": "2025 화성특례시 전국 마스터즈 수영대회", "event": "혼계영 200m", "rank": "3위", "time": "2’47”57"}, {"grade": "남자 5학년", "date": "2025.07.20", "organization": "화성시수영연맹", "meet": "2025 화성특례시 전국 마스터즈 수영대회", "event": "평영 50m", "rank": "3위", "time": "45”73"}, {"grade": "남자 5학년", "date": "2025.08.10", "organization": "㈜코리아비젼스윔", "meet": "제1회 TAPONY배 꿈나무 학생 수영대회", "event": "계영 200m", "rank": "2위", "time": "2’22”12"}, {"grade": "남자 5학년", "date": "2025.08.10", "organization": "㈜코리아비젼스윔", "meet": "제1회 TAPONY배 꿈나무 학생 수영대회", "event": "혼계영 200m", "rank": "3위", "time": "2’51”78"}, {"grade": "남자 5학년", "date": "2025.08.10", "organization": "㈜코리아비젼스윔", "meet": "제1회 TAPONY배 꿈나무 학생 수영대회", "event": "평영 50m", "rank": "2위", "time": "45”05"}, {"grade": "남자 5학년", "date": "2025.09.21", "organization": "중랑구수영연맹", "meet": "제 14회 중랑구청장배 및 연맹회장배", "event": "계영 200m", "rank": "3위", "time": "2’31”77"}, {"grade": "남자 5학년", "date": "2025.09.21", "organization": "중랑구수영연맹", "meet": "제 14회 중랑구청장배 및 연맹회장배", "event": "자유형 50m", "rank": "3위", "time": "35”83"}, {"grade": "남자 5학년", "date": "2025.09.21", "organization": "중랑구수영연맹", "meet": "제 14회 중랑구청장배 및 연맹회장배", "event": "평영 50m", "rank": "3위", "time": "44”38"}, {"grade": "남자 5학년", "date": "2025.10.26", "organization": "한국유소년체육협회", "meet": "제 6회 한국 유소년 체육협회 장거리 수영대회", "event": "장거리수영", "rank": "4위", "time": "4’46”00"}, {"grade": "남자 5학년", "date": "2025.10.26", "organization": "송파구수영연맹", "meet": "제 9회 송파구 연맹회장기 수영대회", "event": "계영 200m", "rank": "3위", "time": "2’16”63"}, {"grade": "남자 5학년", "date": "2025.10.26", "organization": "송파구수영연맹", "meet": "제 9회 송파구 연맹회장기 수영대회", "event": "평영 50m", "rank": "3위", "time": "43”68"}, {"grade": "남자 5학년", "date": "2025.11.09", "organization": "강남구수영연맹", "meet": "2025 강남구수영연맹 유소년 수영대회", "event": "평영 50m", "rank": "1위", "time": "43”55"}, {"grade": "남자 5학년", "date": "2025.11.09", "organization": "강남구수영연맹", "meet": "2025 강남구수영연맹 유소년 수영대회", "event": "자유형 50m", "rank": "2위", "time": "35”71"}, {"grade": "남자 5학년", "date": "2025.11.09", "organization": "강남구수영연맹", "meet": "2025 강남구수영연맹 유소년 수영대회", "event": "혼성혼계영", "rank": "1위", "time": "1’14”75"}, {"grade": "남자 5학년", "date": "2025.12.07", "organization": "동작구수영연맹", "meet": "제5회 동작구 연맹회장배", "event": "평영 50m", "rank": "1위", "time": "43”34"}, {"grade": "남자 5학년", "date": "2025.12.07", "organization": "동작구수영연맹", "meet": "제5회 동작구 연맹회장배", "event": "계영 200m", "rank": "2위", "time": "2’26”29"}, {"grade": "남자 5학년", "date": "2025.12.07", "organization": "동작구수영연맹", "meet": "제5회 동작구 연맹회장배", "event": "자유형 50m", "rank": "2위", "time": "36”25"}, {"grade": "남자 5학년", "date": "2025.12.07", "organization": "동작구수영연맹", "meet": "제5회 동작구 연맹회장배", "event": "혼계영 200m", "rank": "2위", "time": "2’39”68"}, {"grade": "남자 5학년", "date": "2025.12.07", "organization": "동작구수영연맹", "meet": "제5회 동작구 연맹회장배", "event": "혼성혼계영 200m", "rank": "3위", "time": "2’32”04"}, {"grade": "남자 5학년", "date": "2025.12.07", "organization": "이천시수영연맹", "meet": "임금님표이천배 전국마스터즈", "event": "평영 100m", "rank": "3위", "time": "1’32”60"}, {"grade": "남자 6학년", "date": "2026.04.12", "organization": "강동구수영연맹", "meet": "제 16회 강동구청장배", "event": "평영 50m", "rank": "3위", "time": "42”88"}, {"grade": "남자 6학년", "date": "2026.05.03", "organization": "안양시수영연맹", "meet": "제 20회 ASF회장배", "event": "혼계영 100m", "rank": "3위", "time": "1’16”32"}, {"grade": "남자 6학년", "date": "2026.05.03", "organization": "안양시수영연맹", "meet": "제 20회 ASF회장배", "event": "개인혼영 100m", "rank": "2위", "time": "1’26”14"}, {"grade": "남자 6학년", "date": "2026.05.03", "organization": "안양시수영연맹", "meet": "제 20회 ASF회장배", "event": "평영 50m", "rank": "2위", "time": "42”00"}, {"grade": "남자 6학년", "date": "2026.05.03", "organization": "안양시수영연맹", "meet": "제 20회 ASF회장배", "event": "계영 100m", "rank": "3위", "time": "1’09”36"}, {"grade": "남자 6학년", "date": "2026.06.27~28", "organization": "서울특별시수영연맹", "meet": "제 12회 서울특별시연맹회장배", "event": "평영 100m", "rank": "3위", "time": "1’30”51"}, {"grade": "남자 6학년", "date": "2026.09.20", "organization": "이천시수영연맹", "meet": "제 20회 이천시장배 겸 이천시 수영연맹회장배", "event": "자유형 100m", "rank": "2위", "time": "1’13”63"}, {"grade": "남자 6학년", "date": "2026.09.20", "organization": "", "meet": "2026 서울특별시 교육감배 수영대회", "event": "평영 50m", "rank": "4위", "time": "41.72"}, {"grade": "남자 6학년", "date": "2026.09.20", "organization": "", "meet": "2026 서울특별시 교육감배 수영대회", "event": "평영 100m", "rank": "3위", "time": "1’31”59"}, {"grade": "남자 6학년", "date": "2026.10.18", "organization": "강남구수영연맹", "meet": "2026 강남구청장배수영대회", "event": "평영 50m", "rank": "1위", "time": "45”02"}, {"grade": "남자 6학년", "date": "2026.10.18", "organization": "강남구수영연맹", "meet": "2026 강남구청장배수영대회", "event": "자유형 50m", "rank": "2위", "time": "32.61"}, {"grade": "남자 6학년", "date": "2026.10.25", "organization": "동작구수영연맹", "meet": "제1회동작구청장배", "event": "평영 50m", "rank": "3위", "time": "43”33"}, {"grade": "남자 6학년", "date": "2026.10.25", "organization": "동작구수영연맹", "meet": "제1회동작구청장배", "event": "자유형 50m", "rank": "3위", "time": "33”78"}, {"grade": "남자 6학년", "date": "2026.11.01", "organization": "서울특별시수영연맹", "meet": "2026 서울특별시 꿈나무 수영대회", "event": "평영 50m", "rank": "3위", "time": "42”52"}, {"grade": "남자 6학년", "date": "2026.12.05", "organization": "오산시수영연맹", "meet": "2026오산수영연맹회장배 마스터즈 수영대회", "event": "자유형 100m", "rank": "4위", "time": "1’11”15"}, {"grade": "남자 6학년", "date": "2026.12.05", "organization": "오산시수영연맹", "meet": "2026오산수영연맹회장배 마스터즈 수영대회", "event": "평영 100m", "rank": "2위", "time": "1’33”86"}];
-const newsData = [{"title": "[아무것도 사지 않는 날] 어른 잘못에 아이들이 사과했다", "url": "https://www.newspenguin.com/news/articleView.html?idxno=18246", "category": "독자동행 현장추적 · 연대"}, {"title": "'바다신문' 만든 아이들이 뉴스펭귄에 연락한 이유", "url": "https://www.newspenguin.com/news/articleView.html?idxno=18317", "category": "독자동행 현장추적 · 연대"}, {"title": "[펭귄의 눈] 아이들 마음 속 멸종위기 동물", "url": "https://www.newspenguin.com/news/articleView.html?idxno=18297", "category": "기후뉴스 · 기후"}];
+// ===========================================================
+// 편집 안내
+// 1) 수영 기록 추가/수정: swimData 배열에서 해당 항목을 편집하세요.
+// 2) time은 "초" 단위 숫자입니다. 예: 42.88초 -> 42.88
+// 3) 개인 기록 그래프에는 개인 종목만 넣습니다. 계영/혼계영은 relay:true로 표시해 그래프에서 제외합니다.
+// 4) 수영 대회 카드의 event 항목: {name, rank, time}. time은 원본 표기 문자열.
+// ===========================================================
+const swimData = [
+{date:"2022.09.04",year:2022,grade:"남자 2학년",host:"강북구수영연맹",meet:"제14회 강북구청장배",events:[{name:"자유형 50m",rank:"3위",time:"47”82",stroke:"자유형",distance:50,seconds:47.82},{name:"평영 50m",rank:"3위",time:"55”96",stroke:"평영",distance:50,seconds:55.96}]},
+{date:"2022.10.23",year:2022,grade:"남자 2학년",host:"이천시수영연맹",meet:"제16회 이천시장배 겸 이천시수영연맹회장배",events:[{name:"계영 200m",rank:"1위",time:"3’03”42",relay:true},{name:"평영 100m",rank:"1위",time:"2’07”22",stroke:"평영",distance:100,seconds:127.22},{name:"자유형 50m",rank:"2위",time:"48”34",stroke:"자유형",distance:50,seconds:48.34}]},
+{date:"2022.11.13",year:2022,grade:"남자 2학년",host:"안산시수영연맹",meet:"2022년 안산시장배",events:[{name:"평영 100m",rank:"1위",time:"2:04”68",stroke:"평영",distance:100,seconds:124.68},{name:"평영 50m",rank:"3위",time:"58”27",stroke:"평영",distance:50,seconds:58.27}]},
+{date:"2022.11.20",year:2022,grade:"남자 2학년",host:"중랑구수영연맹",meet:"제11회 중랑구청장배 및 연맹회장배",events:[{name:"계영 200m",rank:"1위",time:"2’58”49",relay:true},{name:"평영 50m",rank:"2위",time:"54”01",stroke:"평영",distance:50,seconds:54.01}]},
+{date:"2023.06.11",year:2023,grade:"남자 3학년",host:"광진구수영연맹",meet:"제1회 광진구 수영회장배 유소년수영대회",events:[{name:"평영 25m",rank:"1위",time:"23”11",stroke:"평영",distance:25,seconds:23.11},{name:"배영 25m",rank:"1위",time:"23”28",stroke:"배영",distance:25,seconds:23.28},{name:"계영 100m",rank:"1위",time:"1’11”75",relay:true}]},
+{date:"2023.06.18",year:2023,grade:"남자 3학년",host:"중랑구수영연맹",meet:"제12회 중랑구청장배 및 연맹회장배",events:[{name:"평영 50m",rank:"3위",time:"50”56",stroke:"평영",distance:50,seconds:50.56},{name:"계영 200m",rank:"2위",time:"2’38”16",relay:true},{name:"혼계영 200m",rank:"2위",time:"3’00”96",relay:true}]},
+{date:"2023.07.02",year:2023,grade:"남자 3학년",host:"성남시수영연맹",meet:"2023년 성남시의회의장배",events:[{name:"평영 50m",rank:"1위",time:"50”65",stroke:"평영",distance:50,seconds:50.65},{name:"평영 100m",rank:"1위",time:"1’50”51",stroke:"평영",distance:100,seconds:110.51}]},
+{date:"2023.09.03",year:2023,grade:"남자 3학년",host:"이천시수영연맹",meet:"제17회 이천시장배 겸 이천시수영연맹회장배",events:[{name:"평영 50m",rank:"2위",time:"47”99",stroke:"평영",distance:50,seconds:47.99},{name:"평영 100m",rank:"2위",time:"1’43”23",stroke:"평영",distance:100,seconds:103.23}]},
+{date:"2024.01.27~28",year:2024,grade:"남자 4학년",host:"아레나코리아",meet:"2024 아레나 코리아 마스터즈",events:[{name:"평영 100m",rank:"2위",time:"1’44”50",stroke:"평영",distance:100,seconds:104.50}]},
+{date:"2024.05.11",year:2024,grade:"남자 4학년",host:"춘천시수영연맹",meet:"제3회 춘천소양강배",events:[{name:"평영 50m",rank:"등위 미기재",time:"47”38",stroke:"평영",distance:50,seconds:47.38},{name:"계영",rank:"등위 미기재",time:"2’10”89",relay:true},{name:"평영 100m",rank:"등위 미기재",time:"1’40”22",stroke:"평영",distance:100,seconds:100.22}]},
+{date:"2024.05.19",year:2024,grade:"남자 4학년",host:"광진구수영연맹",meet:"제1회 광진구청장배",events:[{name:"배영 50m",rank:"3위",time:"46”76",stroke:"배영",distance:50,seconds:46.76},{name:"계영 100m",rank:"2위",time:"1:08”46",relay:true},{name:"평영 50m",rank:"1위",time:"48”49",stroke:"평영",distance:50,seconds:48.49}]},
+{date:"2024.07.21",year:2024,grade:"남자 4학년",host:"성북구수영연맹",meet:"제4회 성북구청장배",events:[{name:"배영 50m",rank:"2위",time:"45”48",stroke:"배영",distance:50,seconds:45.48},{name:"혼계영 200m",rank:"3위",time:"2’46”42",relay:true},{name:"평영 50m",rank:"2위",time:"47”64",stroke:"평영",distance:50,seconds:47.64}]},
+{date:"2024.08.03~04",year:2024,grade:"남자 4학년",host:"서울특별시수영연맹",meet:"제45회 서울특별시장기 수영대회",events:[{name:"혼계영 200m",rank:"1위",time:"2:24”22",relay:true},{name:"계영 200m",rank:"2위",time:"2:10”97",relay:true}]},
+{date:"2024.10.09",year:2024,grade:"남자 4학년",host:"사단법인 흥사단",meet:"제1회 흥사단 이사장배 유소년 수영대회",events:[{name:"배영 25m",rank:"1위",time:"21”01",stroke:"배영",distance:25,seconds:21.01},{name:"계영 100m",rank:"1위",time:"1’09”49",relay:true},{name:"평영 50m",rank:"2위",time:"44”40",stroke:"평영",distance:50,seconds:44.40}]},
+{date:"2024.10.20",year:2024,grade:"남자 4학년",host:"이천시수영연맹",meet:"제18회 이천시장배 겸 이천시수영연맹회장배",events:[{name:"평영 100m",rank:"3위",time:"1’38”13",stroke:"평영",distance:100,seconds:98.13},{name:"혼계영 200m",rank:"1위",time:"2’23”64",relay:true},{name:"평영 50m",rank:"3위",time:"45”45",stroke:"평영",distance:50,seconds:45.45}]},
+{date:"2024.11.09",year:2024,grade:"남자 4학년",host:"서울특별시교육청",meet:"2024 서울특별시교육청 수영 페스티벌",events:[{name:"배영 50m",rank:"등위 미기재",time:"46”95",stroke:"배영",distance:50,seconds:46.95},{name:"평영 50m",rank:"등위 미기재",time:"45”11",stroke:"평영",distance:50,seconds:45.11}]},
+{date:"2024.11.24",year:2024,grade:"남자 4학년",host:"송파구수영연맹",meet:"제5회 송파구청장기",events:[{name:"평영 50m",rank:"2위",time:"44”84",stroke:"평영",distance:50,seconds:44.84}]},
+{date:"2025.04.20",year:2025,grade:"남자 5학년",host:"안양시수영연맹",meet:"제19회 안양시수영연맹회장배",events:[{name:"평영 25m",rank:"2위",time:"20”32",stroke:"평영",distance:25,seconds:20.32},{name:"혼계영 100m",rank:"1위",time:"1’10”32",relay:true},{name:"평영 50m",rank:"3위",time:"45”38",stroke:"평영",distance:50,seconds:45.38}]},
+{date:"2025.07.20",year:2025,grade:"남자 5학년",host:"화성시수영연맹",meet:"2025 화성특례시 전국 마스터즈 수영대회",events:[{name:"혼계영 200m",rank:"3위",time:"2’47”57",relay:true},{name:"평영 50m",rank:"3위",time:"45”73",stroke:"평영",distance:50,seconds:45.73}]},
+{date:"2025.08.10",year:2025,grade:"남자 5학년",host:"㈜코리아비젼스윔",meet:"제1회 TAPONY배 꿈나무 학생 수영대회",events:[{name:"계영 200m",rank:"2위",time:"2’22”12",relay:true},{name:"혼계영 200m",rank:"3위",time:"2’51”78",relay:true},{name:"평영 50m",rank:"2위",time:"45”05",stroke:"평영",distance:50,seconds:45.05}]},
+{date:"2025.09.21",year:2025,grade:"남자 5학년",host:"중랑구수영연맹",meet:"제14회 중랑구청장배 및 연맹회장배",events:[{name:"계영 200m",rank:"3위",time:"2’31”77",relay:true},{name:"자유형 50m",rank:"3위",time:"35”83",stroke:"자유형",distance:50,seconds:35.83},{name:"평영 50m",rank:"3위",time:"44”38",stroke:"평영",distance:50,seconds:44.38}]},
+{date:"2025.10.26",year:2025,grade:"남자 5학년",host:"한국유소년체육협회",meet:"제6회 한국 유소년 체육협회 장거리 수영대회",events:[{name:"장거리수영",rank:"4위",time:"4’46”00",stroke:"장거리",distance:0,seconds:286.00}]},
+{date:"2025.10.26",year:2025,grade:"남자 5학년",host:"송파구수영연맹",meet:"제9회 송파구 연맹회장기 수영대회",events:[{name:"계영 200m",rank:"3위",time:"2’16”63",relay:true},{name:"평영 50m",rank:"3위",time:"43”68",stroke:"평영",distance:50,seconds:43.68}]},
+{date:"2025.11.09",year:2025,grade:"남자 5학년",host:"강남구수영연맹",meet:"2025 강남구수영연맹 유소년 수영대회",events:[{name:"평영 50m",rank:"1위",time:"43”55",stroke:"평영",distance:50,seconds:43.55},{name:"자유형 50m",rank:"2위",time:"35”71",stroke:"자유형",distance:50,seconds:35.71},{name:"혼성혼계영",rank:"1위",time:"1’14”75",relay:true}]},
+{date:"2025.12.07",year:2025,grade:"남자 5학년",host:"동작구수영연맹",meet:"제5회 동작구 연맹회장배",events:[{name:"평영 50m",rank:"1위",time:"43”34",stroke:"평영",distance:50,seconds:43.34},{name:"계영 200m",rank:"2위",time:"2’26”29",relay:true},{name:"자유형 50m",rank:"2위",time:"36”25",stroke:"자유형",distance:50,seconds:36.25},{name:"혼계영 200m",rank:"2위",time:"2’39”68",relay:true},{name:"혼성혼계영 200m",rank:"3위",time:"2’32”04",relay:true}]},
+{date:"2025.12.07",year:2025,grade:"남자 5학년",host:"이천시수영연맹",meet:"임금님표이천배 전국마스터즈",events:[{name:"평영 100m",rank:"3위",time:"1’32”60",stroke:"평영",distance:100,seconds:92.60}]},
+{date:"2026.04.12",year:2026,grade:"남자 6학년",host:"강동구수영연맹",meet:"제16회 강동구청장배",events:[{name:"평영 50m",rank:"3위",time:"42”88",stroke:"평영",distance:50,seconds:42.88}]},
+{date:"2026.05.03",year:2026,grade:"남자 6학년",host:"안양시수영연맹",meet:"제20회 ASF회장배",events:[{name:"혼계영 100m",rank:"3위",time:"1’16”32",relay:true},{name:"개인혼영 100m",rank:"2위",time:"1’26”14",stroke:"개인혼영",distance:100,seconds:86.14},{name:"평영 50m",rank:"2위",time:"42”00",stroke:"평영",distance:50,seconds:42.00},{name:"계영 100m",rank:"3위",time:"1’09”36",relay:true}]},
+{date:"2026.06.27~28",year:2026,grade:"남자 6학년",host:"서울특별시수영연맹",meet:"제12회 서울특별시연맹회장배",events:[{name:"평영 100m",rank:"3위",time:"1’30”51",stroke:"평영",distance:100,seconds:90.51}]},
+{date:"2026.09.20",year:2026,grade:"남자 6학년",host:"이천시수영연맹",meet:"제20회 이천시장배 겸 이천시 수영연맹회장배",events:[{name:"자유형 100m",rank:"2위",time:"1’13”63",stroke:"자유형",distance:100,seconds:73.63}]},
+{date:"2026.09.20",year:2026,grade:"남자 6학년",host:"서울특별시",meet:"2026 서울특별시 교육감배 수영대회",events:[{name:"평영 50m",rank:"4위",time:"41.72",stroke:"평영",distance:50,seconds:41.72},{name:"평영 100m",rank:"3위",time:"1’31”59",stroke:"평영",distance:100,seconds:91.59}]},
+{date:"2026.10.18",year:2026,grade:"남자 6학년",host:"강남구수영연맹",meet:"2026 강남구청장배 수영대회",events:[{name:"평영 50m",rank:"1위",time:"45”02",stroke:"평영",distance:50,seconds:45.02},{name:"자유형 50m",rank:"2위",time:"32.61",stroke:"자유형",distance:50,seconds:32.61}]},
+{date:"2026.10.25",year:2026,grade:"남자 6학년",host:"동작구수영연맹",meet:"제1회 동작구청장배",events:[{name:"평영 50m",rank:"3위",time:"43”33",stroke:"평영",distance:50,seconds:43.33},{name:"자유형 50m",rank:"3위",time:"33”78",stroke:"자유형",distance:50,seconds:33.78}]},
+{date:"2026.11.01",year:2026,grade:"남자 6학년",host:"서울특별시수영연맹",meet:"2026 서울특별시 꿈나무 수영대회",events:[{name:"평영 50m",rank:"3위",time:"42”52",stroke:"평영",distance:50,seconds:42.52}]},
+{date:"2026.12.05",year:2026,grade:"남자 6학년",host:"오산시수영연맹",meet:"2026 오산수영연맹회장배 마스터즈 수영대회",events:[{name:"자유형 100m",rank:"4위",time:"1’11”15",stroke:"자유형",distance:100,seconds:71.15},{name:"평영 100m",rank:"2위",time:"1’33”86",stroke:"평영",distance:100,seconds:93.86}]}
+];
 
-function parseTime(raw){
-  if(!raw) return null;
-  const s=raw.replace(/[’']/g,':').replace(/[”"]/g,'.').replace(/\s+/g,'').trim();
-  const m=s.match(/^(?:(\d+)\s*:\s*)?(\d+(?:\.\d+)?)$/);
-  if(!m) return null;
-  return m[1] ? Number(m[1])*60+Number(m[2]) : Number(m[2]);
+// 같은 영법과 거리별 기록만 한 그래프에 표시. 릴레이는 위 데이터에서 relay:true로 제외.
+const chartGroups=[
+{title:"평영 50m",stroke:"평영",distance:50},{title:"평영 100m",stroke:"평영",distance:100},
+{title:"자유형 50m",stroke:"자유형",distance:50},{title:"자유형 100m",stroke:"자유형",distance:100},
+{title:"배영 25m",stroke:"배영",distance:25},{title:"배영 50m",stroke:"배영",distance:50},
+{title:"평영 25m",stroke:"평영",distance:25}
+];
+const allIndividual=swimData.flatMap(m=>m.events.filter(e=>!e.relay&&e.seconds!=null).map(e=>({...e,date:m.date,year:m.year,meet:m.meet})));
+const chartGrid=document.getElementById("chartGrid");
+function drawChart(canvas,points){
+ const ctx=canvas.getContext("2d"),dpr=window.devicePixelRatio||1,rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ if(!points.length){ctx.fillStyle="#65738b";ctx.font="13px sans-serif";ctx.fillText("기록 데이터가 없습니다.",16,35);return}
+ const pad={l:42,r:16,t:20,b:38},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+ const vals=points.map(p=>p.seconds),min=Math.floor((Math.min(...vals)-3)/5)*5,max=Math.ceil((Math.max(...vals)+3)/5)*5;
+ const x=i=>pad.l+(points.length===1?pw/2:i/(points.length-1)*pw),y=v=>pad.t+(max-v)/(max-min)*ph;
+ ctx.font="10px sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#8390a5";ctx.strokeStyle="#e7edf7";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){let v=min+(max-min)*i/4,yy=y(v);ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.fillText(v.toFixed(0)+"s",pad.l-7,yy)}
+ ctx.strokeStyle="#2867d8";ctx.lineWidth=2.7;ctx.lineJoin="round";ctx.beginPath();points.forEach((p,i)=>{if(i===0)ctx.moveTo(x(i),y(p.seconds));else ctx.lineTo(x(i),y(p.seconds))});ctx.stroke();
+ points.forEach((p,i)=>{ctx.fillStyle="#1749a8";ctx.beginPath();ctx.arc(x(i),y(p.seconds),4.2,0,Math.PI*2);ctx.fill();ctx.fillStyle="#52627e";ctx.font="9px sans-serif";ctx.textAlign="center";ctx.textBaseline="top";if(points.length<9||i===0||i===points.length-1||i%2===0)ctx.fillText(p.date.slice(2,7),x(i),h-pad.b+10)});
 }
-function formatSeconds(v){const min=Math.floor(v/60);const sec=(v-min*60).toFixed(2).padStart(5,'0');return min?`${min}:${sec}`:`${sec}s`;}
-function individualEvent(e){return /^(평영|자유형|배영|개인혼영)\s*(25|50|100)m$/.test(e.replace(/\s+/g,''));}
-function normalizedEvent(e){return e.replace(/\s+/g,'');}
-function medal(rank){
- const n=parseInt((rank||'').replace(/[^0-9]/g,''),10);
- if(![1,2,3].includes(n)) return rank?`<span class="place">${rank}</span>`:'—';
- const color=n===1?'#f2bd38':n===2?'#aeb9c8':'#bd8057';
- const ribbon=n===1?'#d99a12':n===2?'#7f91a8':'#98613e';
- const label=n===1?'금메달':n===2?'은메달':'동메달';
- return `<span class="medal" title="${label}"><svg viewBox="0 0 30 36" role="img" aria-label="${label}"><path d="M7 1h7l2 12-5 5-6-6z" fill="${ribbon}"/><path d="M16 1h7l4 10-6 7-5-5z" fill="${color}"/><circle cx="15" cy="22" r="10" fill="${color}" stroke="${ribbon}" stroke-width="2"/><path d="m15 15 2 4 4 .6-3 3 .7 4.4-3.7-2.1-3.7 2.1.7-4.4-3-3 4-.6z" fill="#fff" opacity=".9"/></svg>${n}위</span>`;
+function renderCharts(){
+ chartGrid.innerHTML=chartGroups.map((g,i)=>`<div class="chart-card"><h3>${g.title}</h3><p>개인 기록 · 초 단위 · 날짜순</p><div class="chart-wrap"><canvas id="chart${i}" aria-label="${g.title} 기록 추이 그래프"></canvas></div></div>`).join("");
+ chartGroups.forEach((g,i)=>{const pts=allIndividual.filter(p=>p.stroke===g.stroke&&p.distance===g.distance).sort((a,b)=>a.date.localeCompare(b.date));drawChart(document.getElementById("chart"+i),pts)});
 }
-document.getElementById('swimCount').textContent=swimData.length;
-document.getElementById('newsCards').innerHTML=newsData.map(n=>`<article class="article"><div class="source">NEWSPENGUIN · ${n.category}</div><h3>${n.title}</h3><p>뉴스펭귄에 게재된 관련 기사입니다. 제목을 통해 기사 내용을 확인할 수 있습니다.</p><a href="${n.url}" target="_blank" rel="noopener">기사 원문 보기 ↗</a></article>`).join('');
-function filteredData(){
- const s=document.getElementById('strokeFilter').value,d=document.getElementById('distanceFilter').value;
- return swimData.filter(x=>{const e=normalizedEvent(x.event);const match=e.match(/^(평영|자유형|배영|개인혼영)(25|50|100)m$/);return match&& (s==='all'||match[1]===s)&&(d==='all'||match[2]+'m'===d)&&parseTime(x.time)!==null;});
+function renderRecords(year="all"){
+ const entries=swimData.filter(m=>year==="all"||String(m.year)===year);
+ document.getElementById("swimRecords").innerHTML=entries.map(m=>`<article class="record"><div class="record-top"><time>${m.date}</time><span class="grade">${m.grade}</span></div><h3>${m.meet}</h3><p class="organizer">${m.host}</p><div class="event-lines">${m.events.map(e=>`<span class="event">${e.name} · <b class="${e.rank.includes("위")&&!e.rank.includes("미기재")?"medal":""}">${e.rank}</b> · ${e.time}</span>`).join("")}</div></article>`).join("");
 }
-function drawChart(title,items){
- const sorted=[...items].sort((a,b)=>a.date.localeCompare(b.date));
- if(!sorted.length)return `<div class="chart-card"><h3>${title}</h3><div class="chart-empty">표시할 개인 기록이 없습니다.</div></div>`;
- const W=520,H=230,L=48,R=18,T=20,B=48, vals=sorted.map(x=>parseTime(x.time));
- let min=Math.min(...vals),max=Math.max(...vals);if(max-min<1){min-=1;max+=1;}
- const pad=(max-min)*.18;min=Math.max(0,min-pad);max+=pad;
- const x=i=>L+(sorted.length===1?(W-L-R)/2:i*(W-L-R)/(sorted.length-1));
- const y=v=>T+(max-v)/(max-min)*(H-T-B);
- let grid='';for(let j=0;j<4;j++){const v=min+(max-min)*j/3,yy=y(v);grid+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e5edf8"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="10" fill="#8192ab">${v.toFixed(1)}</text>`;}
- const pts=sorted.map((it,i)=>`${x(i)},${y(parseTime(it.time))}`).join(' ');
- const dots=sorted.map((it,i)=>`<circle cx="${x(i)}" cy="${y(parseTime(it.time))}" r="4.5" fill="#2468d8" stroke="white" stroke-width="2"><title>${it.date} · ${it.time}</title></circle><text x="${x(i)}" y="${H-25}" text-anchor="middle" font-size="9" fill="#6d7f99">${it.date.slice(2,7)}</text>`).join('');
- const labels=sorted.map((it,i)=>`<text x="${x(i)}" y="${y(parseTime(it.time))-10}" text-anchor="middle" font-size="10" font-weight="700" fill="#1646a0">${it.time}</text>`).join('');
- return `<div class="chart-card"><h3>${title}</h3><div class="sub">${sorted.length}개 기록 · 단위 초 · 날짜순</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title} 기록 추이">${grid}<polyline points="${pts}" fill="none" stroke="#2468d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}</svg></div>`;
-}
-function renderSwimming(){
- const data=filteredData(),groups={};
- data.forEach(x=>{const m=normalizedEvent(x.event).match(/^(평영|자유형|배영|개인혼영)(25|50|100)m$/);const key=m[1]+' '+m[2]+'m';(groups[key]??=[]).push(x);});
- const keys=Object.keys(groups).sort((a,b)=>{const order=['평영','자유형','배영','개인혼영'];const [as,ad]=a.split(' '),[bs,bd]=b.split(' ');return order.indexOf(as)-order.indexOf(bs)||parseInt(ad)-parseInt(bd);});
- document.getElementById('chartGrid').innerHTML=keys.length?keys.map(k=>drawChart(k,groups[k])).join(''):'<div class="chart-card"><div class="chart-empty">선택한 조건에 해당하는 개인 기록이 없습니다.</div></div>';
- const rows=[...swimData].sort((a,b)=>b.date.localeCompare(a.date));
- document.getElementById('swimRows').innerHTML=rows.map(x=>`<tr><td>${x.date}</td><td>${x.meet}</td><td>${x.event}</td><td>${medal(x.rank)}</td><td>${x.time||'—'}</td></tr>`).join('');
-}
-document.getElementById('strokeFilter').addEventListener('change',renderSwimming);
-document.getElementById('distanceFilter').addEventListener('change',renderSwimming);
-renderSwimming();
-const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
-menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById("yearFilters").addEventListener("click",e=>{const b=e.target.closest("button[data-year]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderRecords(b.dataset.year)});
+renderCharts();renderRecords();
+window.addEventListener("resize",()=>{clearTimeout(window._chartResize);window._chartResize=setTimeout(renderCharts,120)});
+const menuBtn=document.getElementById("menuBtn"),nav=document.getElementById("mainNav");
+menuBtn.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open))});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}));
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObserver.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+const navLinks=[...nav.querySelectorAll("a")];const sectionObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-35% 0px -55% 0px"});
+document.querySelectorAll("main section[id]").forEach(s=>sectionObserver.observe(s));
 </script>
 </body></html>
