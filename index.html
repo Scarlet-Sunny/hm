@@ -50,37 +50,147 @@ const SWIMMING_DATA = [["2022", "2022.09.04", "제14회 강북구청장배", "�
 const ENGLISH_ARTICLES = [["2024.11.18", "Can You Believe It or Not", "https://www.koreajoongangdaily.com/opinion/student-voices-can-you-believe-it-or-not/11248905", "Korea JoongAng Daily · Student Voice"], ["2026.06.16", "A dangerous dog, a ferocious boar, a slithering mamushi and a dive-bombing hornet", "https://www.koreajoongangdaily.com/opinion/studentvoice-a-dangerous-dog-a-ferocious-boar-a-slithering-mamushi-and-a-divebombing-hornet/12625873", "Korea JoongAng Daily · Student Voice"]];
 const PENGUIN_ARTICLES = [["아무것도 사지 않는 날, 어른 잘못에 아이들이 사과했다", "https://www.newspenguin.com/news/articleView.html?idxno=18246"], ["'바다신문' 만든 아이들이 뉴스펭귄에 연락한 이유", "https://www.newspenguin.com/news/articleView.html?idxno=18317"], ["[펭귄의 눈] 아이들 마음 속 멸종위기 동물", "https://www.newspenguin.com/news/articleView.html?idxno=18297"]];
 let year = [...new Set(SWIMMING_DATA.map(r=>r[0]))].sort().at(-1);
-function rank(r){if(r==="1위")return '<b><i class="medal gold">1</i>금메달 · 1위</b>';if(r==="2위")return '<b><i class="medal silver">2</i>은메달 · 2위</b>';if(r==="3위")return '<b><i class="medal bronze">3</i>동메달 · 3위</b>';return '<span class="rank">'+(r==="-"?"—":r)+'</span>'}
-function render(){const ys=[...new Set(SWIMMING_DATA.map(r=>r[0]))].sort();document.getElementById("years").innerHTML=ys.map(y=>`<button class="${y===year?'active':''}" data-y="${y}">${y}</button>`).join("");document.querySelectorAll("#years button").forEach(b=>b.onclick=()=>{year=b.dataset.y;render()});const rows=SWIMMING_DATA.filter(r=>r[0]===year), medals=rows.filter(r=>["1위","2위","3위"].includes(r[5]));document.getElementById("summary").innerHTML=`<span class="chip">${year}년 기록 ${rows.length}건</span><span class="chip">메달권 ${medals.length}건</span><span class="chip">금 ${rows.filter(r=>r[5]==="1위").length} · 은 ${rows.filter(r=>r[5]==="2위").length} · 동 ${rows.filter(r=>r[5]==="3위").length}</span>`;document.getElementById("results").innerHTML=rows.map(r=>`<tr><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td>${rank(r[5])}</td><td><b>${r[6]}</b></td></tr>`).join("")}
 
-// 종목별 기록 그래프. SWIMMING_DATA를 단일 데이터 원본으로 사용합니다.
-function toSeconds(value){
- const s=String(value).replace(/[’'"]/g,":").replace(/\s/g,"");
- const a=s.split(":").filter(Boolean).map(Number);
- if(!a.length||a.some(n=>!Number.isFinite(n)))return NaN;
- if(a.length===1)return a[0];
- if(a.length===2)return a[0]*60+a[1];
- return a[0]*60+a[1]+a[2]/100;
+function toSeconds(value) {
+  const s = String(value).trim();
+
+  // 1’32”60 또는 1'32"60
+  const minuteMatch = s.match(/^(\d+)[’'](\d{2})[”"](\d{2})$/);
+  if (minuteMatch) {
+    return Number(minuteMatch[1]) * 60
+      + Number(minuteMatch[2])
+      + Number(minuteMatch[3]) / 100;
+  }
+
+  // 47”82 또는 32"61
+  const secondsMatch = s.match(/^(\d+)[”"](\d{2})$/);
+  if (secondsMatch) {
+    return Number(secondsMatch[1])
+      + Number(secondsMatch[2]) / 100;
+  }
+
+  return NaN;
 }
-function eventGroup(r){return (/계영|혼계영/.test(r[4])?"릴레이 · ":"개인 · ")+r[4];}
-function renderEventChart(){
- const sel=document.getElementById("eventSelect"),ys=document.getElementById("graphYear");
- const keys=[...new Set(SWIMMING_DATA.map(eventGroup))].sort((a,b)=>a.localeCompare(b,"ko"));
- const old=sel.value;sel.innerHTML=keys.map(k=>`<option>${k}</option>`).join("");if(keys.includes(old))sel.value=old;
- const years=[...new Set(SWIMMING_DATA.map(r=>r[0]))].sort(),oldY=ys.value||"all";
- ys.innerHTML='<option value="all">전체 연도</option>'+years.map(y=>`<option value="${y}">${y}년</option>`).join("");ys.value=[...years,"all"].includes(oldY)?oldY:"all";
- const rows=SWIMMING_DATA.filter(r=>eventGroup(r)===sel.value&&(ys.value==="all"||r[0]===ys.value))
-  .map(r=>({date:r[1],time:toSeconds(r[6]),rank:r[5]})).filter(r=>Number.isFinite(r.time)).sort((a,b)=>a.date.localeCompare(b.date));
- const host=document.getElementById("eventChart");
- if(!rows.length){host.innerHTML='<div class="chart-empty">선택한 조건에 표시할 기록이 없습니다.</div>';return;}
- const W=Math.max(560,rows.length*78),H=300,L=65,R=22,T=26,B=78,vs=rows.map(r=>r.time),mn=Math.min(...vs),mx=Math.max(...vs),pad=Math.max((mx-mn)*.18,1),lo=mn-pad,hi=mx+pad;
- const x=i=>L+(rows.length===1?(W-L-R)/2:i*(W-L-R)/(rows.length-1)),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
- let svg=`<svg class="record-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${sel.value} 기록 추이 그래프. 낮은 시간이 더 빠릅니다.">`;
- for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,yy=y(v);svg+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#e7eef8"/><text x="${L-9}" y="${yy+4}" text-anchor="end" font-size="11" fill="#62738f">${v.toFixed(1)}초</text>`;}
- const pts=rows.map((r,i)=>`${x(i)},${y(r.time)}`).join(" ");if(rows.length>1)svg+=`<polyline points="${pts}" fill="none" stroke="#2469d8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
- rows.forEach((r,i)=>{let xx=x(i),yy=y(r.time),c=r.rank==="1위"?"#d99a16":r.rank==="2위"?"#9aa8bb":r.rank==="3위"?"#b96b3d":"#2469d8";svg+=`<circle cx="${xx}" cy="${yy}" r="5.5" fill="${c}" stroke="white" stroke-width="2"/><text x="${xx}" y="${yy-12}" text-anchor="middle" font-size="11" font-weight="800" fill="#123f8e">${r.time.toFixed(2)}</text><text x="${xx}" y="${H-B+19}" text-anchor="end" transform="rotate(-38 ${xx} ${H-B+19})" font-size="10" fill="#526783">${r.date}</text>`;});
- svg+='</svg>';host.innerHTML=svg;
+
+function isIndividual(r) {
+  return !/계영|혼계영/.test(r[4])
+    && !/장거리수영/.test(r[4]);
 }
+
+function formatTime(sec) {
+  if (sec >= 60) {
+    const min = Math.floor(sec / 60);
+    return `${min}:${(sec % 60).toFixed(2).padStart(5, "0")}`;
+  }
+  return `${sec.toFixed(2)}초`;
+}
+
+function renderEventChart() {
+  const sel = document.getElementById("eventSelect");
+  const ys = document.getElementById("graphYear");
+  const host = document.getElementById("eventChart");
+
+  const data = SWIMMING_DATA.filter(isIndividual);
+  const keys = [...new Set(data.map(r => r[4]))]
+    .sort((a, b) => a.localeCompare(b, "ko"));
+
+  const old = sel.value;
+  sel.innerHTML = keys.map(k =>
+    `<option value="${k}">${k}</option>`
+  ).join("");
+
+  sel.value = keys.includes(old)
+    ? old
+    : keys.includes("평영 50m") ? "평영 50m" : keys[0];
+
+  const years = [...new Set(data.map(r => r[0]))].sort();
+  const oldY = ys.value || "all";
+
+  ys.innerHTML = '<option value="all">전체 연도</option>' +
+    years.map(y => `<option value="${y}">${y}년</option>`).join("");
+
+  ys.value = [...years, "all"].includes(oldY) ? oldY : "all";
+
+  const rows = data
+    .filter(r => r[4] === sel.value &&
+      (ys.value === "all" || r[0] === ys.value))
+    .map(r => ({
+      date: r[1],
+      time: toSeconds(r[6]),
+      original: r[6],
+      rank: r[5]
+    }))
+    .filter(r => Number.isFinite(r.time))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  if (!rows.length) {
+    host.innerHTML =
+      '<div class="chart-empty">기록이 없습니다.</div>';
+    return;
+  }
+
+  const W = Math.max(560, rows.length * 82);
+  const H = 320, L = 75, R = 25, T = 30, B = 85;
+  const values = rows.map(r => r.time);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const pad = Math.max((max - min) * 0.2, 0.5);
+  const low = min - pad;
+  const high = max + pad;
+
+  const x = i => L + (rows.length === 1
+    ? (W - L - R) / 2
+    : i * (W - L - R) / (rows.length - 1));
+
+  // 빠른 기록일수록 그래프 위쪽
+  const y = v => T +
+    (v - low) / (high - low) * (H - T - B);
+
+  let svg = `<svg class="record-chart"
+    viewBox="0 0 ${W} ${H}"
+    role="img" aria-label="${sel.value} 개인 기록 추이">`;
+
+  for (let i = 0; i <= 4; i++) {
+    const v = low + (high - low) * i / 4;
+    const yy = y(v);
+    svg += `
+      <line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"
+        stroke="#e7eef8"/>
+      <text x="${L-9}" y="${yy+4}" text-anchor="end"
+        font-size="11" fill="#62738f">${formatTime(v)}</text>`;
+  }
+
+  if (rows.length > 1) {
+    svg += `<polyline points="${
+      rows.map((r,i) => `${x(i)},${y(r.time)}`).join(" ")
+    }" fill="none" stroke="#2469d8" stroke-width="3.5"
+      stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
+  rows.forEach((r, i) => {
+    const xx = x(i), yy = y(r.time);
+    const color = r.rank === "1위" ? "#d99a16"
+      : r.rank === "2위" ? "#9aa8bb"
+      : r.rank === "3위" ? "#b96b3d" : "#2469d8";
+
+    svg += `
+      <circle cx="${xx}" cy="${yy}" r="5.5"
+        fill="${color}" stroke="white" stroke-width="2">
+        <title>${r.date} · ${r.original}</title>
+      </circle>
+      <text x="${xx}" y="${yy-12}" text-anchor="middle"
+        font-size="11" font-weight="800" fill="#123f8e">
+        ${r.original}
+      </text>
+      <text x="${xx}" y="${H-B+18}" text-anchor="end"
+        transform="rotate(-38 ${xx} ${H-B+18})"
+        font-size="10" fill="#526783">${r.date}</text>`;
+  });
+
+  svg += "</svg>";
+  host.innerHTML = svg;
+}
+
 document.getElementById("eventSelect").addEventListener("change",renderEventChart);
 document.getElementById("graphYear").addEventListener("change",renderEventChart);
 renderEventChart();
