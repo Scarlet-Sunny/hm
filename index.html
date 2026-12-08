@@ -64,10 +64,10 @@ function toSeconds(value){
 }
 function eventGroup(r){return (/계영|혼계영/.test(r[4])?"릴레이 · ":"개인 · ")+r[4];}
 
-// function isIndividual(r) {
-//  return !/계영|혼계영/.test(r[4])
-//    && !/장거리수영/.test(r[4]);
-//}
+function isIndividual(r) {
+ return !/계영|혼계영/.test(r[4])
+    && !/장거리수영/.test(r[4]);
+}
 
 function formatTime(sec) {
   if (sec >= 60) {
