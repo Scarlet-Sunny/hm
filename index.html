@@ -70,13 +70,19 @@ function toSeconds(value) {
   }
   return NaN;
 }
+  
 function eventGroup(r){return r[4];}
 
 function formatTime(sec) {
+  if (!Number.isFinite(sec)) return "-";
+
   if (sec >= 60) {
     const min = Math.floor(sec / 60);
-    return `${min}:${(sec % 60).toFixed(2).padStart(5, "0")}`;
+    const seconds = (sec % 60).toFixed(2);
+
+    return `${min}:${seconds.padStart(5, "0")}`;
   }
+
   return `${sec.toFixed(2)}초`;
 }
  
