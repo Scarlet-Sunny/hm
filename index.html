@@ -87,7 +87,7 @@ function render(){const ys=[...new Set(SWIMMING_DATA.map(r=>r[0]))].sort();docum
 function renderSki() {
   const tbody = document.getElementById("ski_results");
 
-  tbody.innerHTML = ski_data.map(r => `
+  tbody.innerHTML = SKI_DATA.map(r => `
     <tr>
       <td>${r[0]}</td>
       <td>${r[1]}</td>
