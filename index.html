@@ -84,6 +84,19 @@ const SKING_DATA = [["2022", "2022.01.01", "스키기술급증", "대한스키�
 let year = [...new Set(SWIMMING_DATA.map(r=>r[0]))].sort().at(-1);
 function rank(r){if(r==="1위")return '<b><i class="medal gold">1</i>금메달 · 1위</b>';if(r==="2위")return '<b><i class="medal silver">2</i>은메달 · 2위</b>';if(r==="3위")return '<b><i class="medal bronze">3</i>동메달 · 3위</b>';return '<span class="rank">'+(r==="-"?"—":r)+'</span>'}
 function render(){const ys=[...new Set(SWIMMING_DATA.map(r=>r[0]))].sort();document.getElementById("years").innerHTML=ys.map(y=>`<button class="${y===year?'active':''}" data-y="${y}">${y}</button>`).join("");document.querySelectorAll("#years button").forEach(b=>b.onclick=()=>{year=b.dataset.y;render()});const rows=SWIMMING_DATA.filter(r=>r[0]===year), medals=rows.filter(r=>["1위","2위","3위"].includes(r[5]));document.getElementById("summary").innerHTML=`<span class="chip">${year}년 기록 ${rows.length}건</span><span class="chip">메달권 ${medals.length}건</span><span class="chip">금 ${rows.filter(r=>r[5]==="1위").length} · 은 ${rows.filter(r=>r[5]==="2위").length} · 동 ${rows.filter(r=>r[5]==="3위").length}</span>`;document.getElementById("results").innerHTML=rows.map(r=>`<tr><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td>${rank(r[5])}</td><td><b>${r[6]}</b></td></tr>`).join("")}
+function renderSki() {
+  const tbody = document.getElementById("skiResults");
+
+  tbody.innerHTML = ski_data.map(r => `
+    <tr>
+      <td>${r[0]}</td>
+      <td>${r[1]}</td>
+      <td>${r[2]}</td>
+      <td>${r[3]}</td>
+      <td>${r[4]}</td>
+    </tr>
+  `).join("");
+}
 
 // 종목별 기록 그래프. SWIMMING_DATA를 단일 데이터 원본으로 사용합니다.
 function toSeconds(value) {
@@ -141,6 +154,7 @@ document.getElementById("graphYear").addEventListener("change",renderEventChart)
 renderEventChart();
 
 render();
+renderSki();
 document.getElementById("english").innerHTML=ENGLISH_ARTICLES.map(a=>`<article class="card english"><span class="date">${a[0]} · STUDENT VOICE</span><h3>${a[1]}</h3><p>${a[3]}</p><a class="read" href="${a[2]}" target="_blank" rel="noopener">기사 읽기 ↗</a></article>`).join("");
 document.getElementById("penguins").innerHTML=PENGUIN_ARTICLES.map(a=>`<a class="penguin" href="${a[1]}" target="_blank" rel="noopener"><b>${a[0]}</b><span>뉴스펭귄에서 읽기 ↗</span></a>`).join("");
 const up=document.getElementById("up");window.addEventListener("scroll",()=>up.classList.toggle("show",scrollY>450));up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
